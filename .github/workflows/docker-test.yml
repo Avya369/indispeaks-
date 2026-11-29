@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Start application
-        run: docker compose up --build -d
+        run: docker compose -f Docker-compose.yml up --build -d
 
       - name: Check application health
         run: |
