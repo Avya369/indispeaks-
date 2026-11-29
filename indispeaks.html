@@ -1,0 +1,2262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F4FD8">
+  <title>IndiSpeaks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Oriya:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&display=swap">
+  <style>
+/* IndiSpeaks: voice-first, high-contrast blue and white.
+   Layout: single column, max 520px, large touch targets, bottom navigation. */
+
+:root {
+  --bg: #F3F6FD;
+  --surface: #FFFFFF;
+  --surface-2: #E6EDFD;
+  --ink: #0B1F44;
+  --muted: #445678;
+  --line: #C9D5EE;
+  --blue: #1F4FD8;
+  --blue-ink: #FFFFFF;
+  --blue-deep: #143A9E;
+  --link: #1F4FD8;
+  --risk: #A8231B;
+  --risk-bg: #FDEAE8;
+  --verify: #7A4300;
+  --verify-bg: #FFF0D1;
+  --info: #1B4AA8;
+  --info-bg: #E4ECFF;
+  --danger: #B3261E;
+  --focus: #0B1F44;
+  --shadow: 0 1px 2px rgba(11, 31, 68, .08), 0 8px 24px rgba(31, 79, 216, .10);
+  --font: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Oriya", "Noto Sans Telugu", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1226;
+    --surface: #111B35;
+    --surface-2: #1A2850;
+    --ink: #EAF0FF;
+    --muted: #A8B7DA;
+    --line: #2A3A66;
+    --blue: #3E6BF0;
+    --blue-deep: #2A52C9;
+    --link: #8FB0FF;
+    --risk: #FF9A91;
+    --risk-bg: #3A1618;
+    --verify: #FFC770;
+    --verify-bg: #38280A;
+    --info: #9DBBFF;
+    --info-bg: #16264F;
+    --danger: #D6453D;
+    --focus: #EAF0FF;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0A1226;
+  --surface: #111B35;
+  --surface-2: #1A2850;
+  --ink: #EAF0FF;
+  --muted: #A8B7DA;
+  --line: #2A3A66;
+  --blue: #3E6BF0;
+  --blue-deep: #2A52C9;
+  --link: #8FB0FF;
+  --risk: #FF9A91;
+  --risk-bg: #3A1618;
+  --verify: #FFC770;
+  --verify-bg: #38280A;
+  --info: #9DBBFF;
+  --info-bg: #16264F;
+  --danger: #D6453D;
+  --focus: #EAF0FF;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 20px/1.6 var(--font);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px 24px;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app { max-width: 520px; margin: 0 auto; min-width: 0; }
+.screen { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.screen.with-nav { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+h1, h2, h3, p, ul, blockquote { margin: 0; }
+h1 { font-size: 28px; line-height: 1.3; text-wrap: balance; }
+h2 { font-size: 24px; line-height: 1.3; text-wrap: balance; }
+h3 { font-size: 20px; line-height: 1.3; display: flex; align-items: center; gap: 10px; }
+
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+.ico { width: 28px; height: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- logo and top bar ---------- */
+.logo { width: 44px; height: 44px; flex: none; }
+.logo-bg { fill: var(--blue); }
+.logo-bubble { fill: #FFFFFF; }
+.logo-bars { stroke: var(--blue); stroke-width: 4; stroke-linecap: round; fill: none; }
+
+.topbar { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.topbar-title { flex: 1; min-width: 0; }
+.topbar-title h1 { font-size: 22px; }
+.wordmark { font-weight: 700; font-size: 24px; }
+.icon-btn { width: 56px; height: 56px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+
+/* ---------- buttons and chips ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 12px 20px; border-radius: 16px; border: 2px solid transparent; font: 700 20px/1.35 var(--font); color: var(--ink); background: var(--surface); cursor: pointer; text-align: center; min-width: 0; }
+.btn.primary { background: var(--blue); color: var(--blue-ink); }
+.btn.secondary { background: var(--surface); border-color: var(--blue); color: var(--link); }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--muted); font-weight: 400; }
+.btn.danger { background: var(--danger); color: #FFFFFF; }
+.btn.xl { width: 100%; min-height: 68px; font-size: 22px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 700 18px/1.3 var(--font); cursor: pointer; }
+.chip.lang-chip { border-color: var(--blue); color: var(--link); }
+.chip.wide { min-height: 64px; font-size: 22px; padding-inline: 24px; }
+.chip .chev { margin-inline-start: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip-block { display: grid; gap: 8px; }
+
+.link { background: none; border: 0; color: var(--link); font: 700 18px/1.3 var(--font); text-decoration: underline; min-height: 48px; padding: 0 12px; cursor: pointer; }
+
+.stack { display: grid; gap: 12px; width: 100%; }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; width: 100%; }
+
+/* ---------- welcome ---------- */
+.welcome { align-items: center; text-align: center; gap: 28px; padding-top: 20px; }
+.brand { display: grid; justify-items: center; gap: 8px; }
+.brand .logo { width: 88px; height: 88px; }
+.brand h1 { font-size: 36px; }
+.tagline { color: var(--muted); font-size: 19px; }
+.hero-mic { display: flex; flex-direction: column; align-items: center; gap: 22px; background: none; border: 0; color: var(--ink); font: 700 24px/1.35 var(--font); cursor: pointer; padding: 8px; }
+.mic-disc { width: 176px; height: 176px; border-radius: 50%; background: var(--blue); color: #FFFFFF; display: grid; place-items: center; box-shadow: 0 0 0 14px var(--surface-2), var(--shadow); }
+.mic-disc .ico { width: 80px; height: 80px; stroke-width: 1.8; }
+.mic-label { text-wrap: balance; }
+
+/* ---------- assistant ---------- */
+.stage { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; min-width: 0; }
+.stage > * { max-width: 100%; }
+.mic-btn { width: 132px; height: 132px; border-radius: 50%; border: 0; background: var(--blue); color: #FFFFFF; display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 10px var(--surface-2), var(--shadow); }
+.mic-btn .ico { width: 60px; height: 60px; stroke-width: 1.8; }
+.mic-btn.live { background: var(--blue-deep); }
+@media (prefers-reduced-motion: no-preference) {
+  .mic-btn.live { animation: pulse 1.6s ease-out infinite; }
+  .spinner { animation: spin 1s linear infinite; }
+}
+@keyframes pulse { 0% { box-shadow: 0 0 0 10px var(--surface-2), 0 0 0 10px var(--blue); } 100% { box-shadow: 0 0 0 10px var(--surface-2), 0 0 0 34px transparent; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hint { color: var(--muted); font-size: 19px; }
+.hint.strong { color: var(--ink); font-weight: 700; font-size: 22px; }
+.interim { min-height: 3.2em; width: 100%; font-size: 22px; color: var(--muted); overflow-wrap: anywhere; }
+
+.bubble { width: 100%; text-align: start; background: var(--surface-2); border-radius: 20px 20px 20px 6px; padding: 18px; display: grid; gap: 12px; }
+.card { width: 100%; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--shadow); min-width: 0; }
+.card.report { border: 2px solid var(--blue); background: var(--surface-2); }
+.card.error { border: 2px solid var(--verify); background: var(--verify-bg); color: var(--ink); }
+.error-text { font-weight: 700; font-size: 21px; }
+
+.label { display: block; font: 700 17px/1.4 var(--font); color: var(--muted); }
+.q { font-size: 22px; font-weight: 700; }
+.warn-line { color: var(--verify); background: var(--verify-bg); border-radius: 12px; padding: 10px 12px; font-weight: 700; }
+.transcript { font-size: 24px; line-height: 1.5; padding-inline-start: 14px; border-inline-start: 6px solid var(--blue); width: 100%; text-align: start; overflow-wrap: anywhere; }
+.transcript.muted { font-size: 18px; color: var(--muted); border-inline-start-color: var(--line); }
+.orig { font-size: 17px; color: var(--muted); }
+.orig span { font-weight: 700; }
+.answer-text { font-size: 23px; line-height: 1.6; overflow-wrap: anywhere; }
+.audio-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.audio-row .btn { min-height: 56px; font-size: 18px; }
+.note { font-size: 17px; color: var(--muted); }
+.src { font-size: 14px; color: var(--muted); }
+.limit { font-size: 16px; color: var(--muted); }
+.thinking { display: grid; justify-items: center; gap: 12px; padding: 24px 0; color: var(--muted); }
+.spinner { width: 40px; height: 40px; border-radius: 50%; border: 5px solid var(--line); border-top-color: var(--blue); }
+
+.field { width: 100%; min-height: 60px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: 400 20px/1.5 var(--font); min-width: 0; }
+.field.big { min-height: 160px; resize: vertical; }
+.typed { display: grid; gap: 6px; margin-top: 8px; }
+.typed-row { display: flex; gap: 10px; }
+.typed-row .field { flex: 1; }
+
+.banner { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: start; background: var(--verify-bg); color: var(--verify); border: 2px solid var(--verify); border-radius: 14px; padding: 10px 12px; font: 700 17px/1.45 var(--font); cursor: pointer; }
+.tag { background: var(--verify); color: var(--verify-bg); border-radius: 6px; padding: 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .08em; flex: none; margin-top: 3px; }
+
+.safety { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 17px; text-align: start; }
+.welcome .safety { text-align: center; justify-content: center; max-width: 380px; }
+.safety.small { margin-top: 8px; }
+.safety .ico { width: 24px; height: 24px; margin-top: 3px; }
+
+/* ---------- language screen ---------- */
+.lang-list { display: grid; gap: 12px; }
+.lang-btn { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; min-height: 84px; padding: 12px 20px; border-radius: 18px; border: 3px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-align: start; }
+.lang-btn .native { font-size: 30px; font-weight: 700; line-height: 1.4; }
+.lang-btn .eng { font-size: 18px; color: var(--muted); }
+.lang-btn.sel { border-color: var(--blue); background: var(--surface-2); }
+.lang-btn .tick { color: var(--link); display: grid; }
+
+/* ---------- checker result ---------- */
+.result { border-radius: 18px; padding: 18px; border: 2px solid; display: grid; gap: 12px; text-align: start; }
+.result.risk { background: var(--risk-bg); border-color: var(--risk); }
+.result.risk .badge { color: var(--risk); }
+.result.verify { background: var(--verify-bg); border-color: var(--verify); }
+.result.verify .badge { color: var(--verify); }
+.result.none { background: var(--info-bg); border-color: var(--info); }
+.result.none .badge { color: var(--info); }
+.badge { display: flex; align-items: center; gap: 12px; }
+.badge .ico { width: 40px; height: 40px; }
+.badge h2 { font-size: 23px; }
+.reasons { padding-inline-start: 22px; display: grid; gap: 8px; }
+
+.helpline { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.helpline-num { font: 700 40px/1 var(--font); letter-spacing: .04em; color: var(--link); text-decoration: none; padding: 10px 20px; border: 3px solid var(--blue); border-radius: 14px; background: var(--surface); }
+.helpline-site { font-size: 22px; font-weight: 700; color: var(--link); overflow-wrap: anywhere; }
+
+/* ---------- history ---------- */
+.hist-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.hist { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.hist summary { cursor: pointer; padding: 14px; display: grid; gap: 6px; list-style: none; }
+.hist summary::-webkit-details-marker { display: none; }
+.hist-meta { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); flex-wrap: wrap; }
+.hist-meta .ico { width: 22px; height: 22px; }
+.hist-in { font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.hist-out { padding: 0 14px 14px; color: var(--muted); overflow-wrap: anywhere; }
+.empty { color: var(--muted); text-align: center; padding: 32px 0; }
+
+/* ---------- about ---------- */
+.about ul { padding-inline-start: 22px; display: grid; gap: 8px; font-size: 18px; }
+.about table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.about td { padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+
+/* ---------- bottom navigation ---------- */
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 6px; background: var(--surface); border-top: 1px solid var(--line); padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+.bottom-nav button { flex: 1; max-width: 172px; min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); font: 700 16px/1.25 var(--font); cursor: pointer; padding: 4px; }
+.bottom-nav button[aria-current="page"] { background: var(--surface-2); color: var(--link); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- splash ---------- */
+.splash { width: 100%; min-height: calc(100dvh - 40px); border: 0; border-radius: 28px; background: linear-gradient(165deg, var(--blue-deep), var(--blue)); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px 20px; text-align: center; cursor: pointer; font-family: var(--font); }
+.splash-logo .logo { width: 112px; height: 112px; }
+.splash .logo-bg { fill: #FFFFFF; }
+.splash .logo-bubble { fill: var(--blue-deep); }
+.splash .logo-bars { stroke: #FFFFFF; }
+.splash-name { font-size: 40px; font-weight: 700; line-height: 1.2; }
+.splash-tag { font-size: 19px; opacity: .92; max-width: 18em; text-wrap: balance; }
+.splash-langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 10px; font-size: 20px; opacity: .95; }
+.dots { display: flex; gap: 8px; margin-top: 18px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; opacity: .5; }
+.splash-hint { font-size: 17px; opacity: .9; margin-top: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .splash-logo { animation: pop .7s ease-out both; }
+  .splash-name, .splash-tag, .splash-langs { animation: rise .7s ease-out .15s both; }
+  .dots i { animation: blink 1.2s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .2s; }
+  .dots i:nth-child(3) { animation-delay: .4s; }
+}
+@keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+/* ---------- sign-in ---------- */
+.login { align-items: stretch; gap: 20px; padding-top: 8px; }
+.login .brand { justify-items: center; text-align: center; }
+.login-card { gap: 14px; }
+.lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lang-btn.compact { grid-template-columns: 1fr auto; min-height: 76px; padding: 10px 14px; border-width: 3px; }
+.lang-btn.compact .native { font-size: 24px; }
+.lang-btn.compact .eng { grid-column: 1; font-size: 15px; }
+.lang-btn.compact .tick { grid-row: 1 / span 2; grid-column: 2; }
+.login .safety { justify-content: center; text-align: center; }
+.login .link { align-self: center; }
+
+/* ---------- home extras ---------- */
+.hello { font-size: 24px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; width: 100%; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 108px; padding: 12px 8px; border-radius: 18px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 700 17px/1.3 var(--font); text-align: center; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.tile .ico { width: 34px; height: 34px; color: var(--link); }
+.tip { border-color: var(--blue); }
+.tip-text { font-size: 21px; }
+
+/* ---------- learn ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { min-height: 52px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 700 17px/1.3 var(--font); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+.learn-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.learn summary { display: flex; align-items: center; gap: 12px; }
+.learn-ico { color: var(--risk); display: grid; }
+.learn-title { font-weight: 700; font-size: 20px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.learn-body { padding: 0 14px 14px; display: grid; gap: 12px; }
+.todo { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+.terms { margin: 0; display: grid; gap: 10px; }
+.term { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 4px; }
+.term dt { font-weight: 700; font-size: 22px; color: var(--link); }
+.term dd { margin: 0; overflow-wrap: anywhere; }
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rules li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.rules .ico { color: var(--link); margin-top: 2px; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; overflow-wrap: anywhere; }
+.steps li::before { content: counter(step); width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: #FFFFFF; display: grid; place-items: center; font-weight: 700; font-size: 22px; }
+.sms { padding: 12px 14px; border-radius: 14px; background: var(--surface-2); font-size: 19px; overflow-wrap: anywhere; font-family: var(--font); }
+.quiz .row2 .btn { min-height: 68px; }
+.bottom-nav button { font-size: 15px; }
+
+</style>
+  <!-- Backend base URL. Same origin when served by FastAPI; an unreachable origin just means demo mode. -->
+  <script>window.INDISPEAKS_API_BASE = '';</script>
+</head>
+<body>
+  <div class="app" id="app"></div>
+  <noscript>IndiSpeaks needs JavaScript. To report online fraud in India, call 1930 or visit cybercrime.gov.in.</noscript>
+  <script>
+(function () {
+'use strict';
+// ---- config.js ----
+// IndiSpeaks configuration. Everything environment-specific lives here.
+
+const LANGUAGES = [
+  { code: 'or', native: 'ଓଡ଼ିଆ', english: 'Odia', speech: 'or-IN' },
+  { code: 'hi', native: 'हिन्दी', english: 'Hindi', speech: 'hi-IN' },
+  { code: 'bn', native: 'বাংলা', english: 'Bengali', speech: 'bn-IN' },
+  { code: 'te', native: 'తెలుగు', english: 'Telugu', speech: 'te-IN' },
+];
+
+// The walkthrough in the brief is Odia, so Odia is the first-run default.
+const DEFAULT_LANG = 'or';
+
+const CONFIG = {
+  // '' means "no backend": the app runs on local demo answers and local rules.
+  // index.html sets window.INDISPEAKS_API_BASE (same origin when served by FastAPI).
+  API_BASE: (typeof window !== 'undefined' && window.INDISPEAKS_API_BASE) || '',
+  API_TIMEOUT_MS: 15000,
+  HEALTH_TIMEOUT_MS: 4000,
+  HISTORY_LIMIT: 30,
+  // Below this recognition confidence we ask the user to check the transcript.
+  CONFIDENCE_MIN: 0.5,
+  LISTEN_TIMEOUT_MS: 12000,
+};
+
+const HELPLINE = { phone: '1930', site: 'cybercrime.gov.in', url: 'https://cybercrime.gov.in' };
+
+// ---- strings-more.js ----
+// Extra UI strings for splash, sign-in, Learn and the practice quiz. Merged into STRINGS by i18n.js.
+// NOTE: written by an AI model. They need review by native speakers before any real pilot.
+
+const MORE = {
+  or: {
+    hello: 'ନମସ୍କାର',
+    splashHint: 'ଆଗକୁ ବଢ଼ିବାକୁ ଛୁଅନ୍ତୁ',
+    loginTitle: 'ସ୍ୱାଗତ',
+    nameLabel: 'ଆପଣଙ୍କ ନାମ (ଇଚ୍ଛା ହେଲେ)',
+    signIn: 'ପ୍ରବେଶ କରନ୍ତୁ',
+    guest: 'ଅତିଥି ଭାବରେ ଆଗକୁ ବଢ଼ନ୍ତୁ',
+    loginNote: 'କୌଣସି ପାସୱାର୍ଡ, OTP କିମ୍ବା ମୋବାଇଲ୍ ନମ୍ବର ଦରକାର ନାହିଁ। ଆପଣଙ୍କ ନାମ କେବଳ ଏହି ଫୋନ୍‌ରେ ରହେ।',
+    signOut: 'ବାହାରି ଯାଆନ୍ତୁ',
+    tipTitle: 'ଆଜିର ସୁରକ୍ଷା ପରାମର୍ଶ',
+    tileHelp: 'ଠକେଇ ହେଲେ କ’ଣ କରିବେ',
+    navLearn: 'ଶିଖନ୍ତୁ',
+    tabScams: 'ଠକେଇର ପ୍ରକାର',
+    tabWords: 'ବ୍ୟାଙ୍କ ଶବ୍ଦ',
+    tabRules: 'ସୁବର୍ଣ୍ଣ ନିୟମ',
+    tabQuiz: 'ଅଭ୍ୟାସ',
+    tabHelp: 'ଠକେଇ ହେଲେ',
+    learnTitle: 'ଡିଜିଟାଲ୍ ସୁରକ୍ଷା ଶିଖନ୍ତୁ',
+    whatToDo: 'କ’ଣ କରିବେ',
+    learnMore: 'ଏହି ପ୍ରକାର ଠକେଇ ବିଷୟରେ ଜାଣନ୍ତୁ',
+    quizIntro: 'ମେସେଜ୍ ପଢ଼ି କୁହନ୍ତୁ ଏହା ଠକେଇ କି ଠିକ୍ ମନେହେଉଛି।',
+    quizScam: 'ଠକେଇ',
+    quizOk: 'ଠିକ୍ ମନେହୁଏ',
+    quizRight: 'ଠିକ୍ ଉତ୍ତର!',
+    quizWrong: 'ଠିକ୍ ନୁହେଁ।',
+    quizNext: 'ପରବର୍ତ୍ତୀ',
+    quizScore: 'ଆପଣଙ୍କ ସ୍କୋର',
+    quizAgain: 'ପୁଣି ଖେଳନ୍ତୁ',
+    quizOkWhy: 'ଏଥିରେ ତରବର, ଲିଙ୍କ୍ କିମ୍ବା ଗୋପନ ତଥ୍ୟ ମାଗିବା ନାହିଁ। ତଥାପି ସନ୍ଦେହ ହେଲେ ବ୍ୟାଙ୍କର official app ରୁ ଯାଞ୍ଚ କରନ୍ତୁ।',
+    r_authority: 'ପୁଲିସ୍, CBI କିମ୍ବା ସରକାରୀ ଅଧିକାରୀ ନାମରେ ଭୟ ଦେଖାଯାଉଛି। ଏମାନେ ଫୋନ୍ କିମ୍ବା ଭିଡିଓ କଲ୍‌ରେ ଟଙ୍କା ମାଗନ୍ତି ନାହିଁ।',
+    r_bill: 'ବିଜୁଳି କଟିବାର ଧମକ ଅଛି। ଏହା ଏକ ପରିଚିତ ଠକେଇ ଧାରା।',
+    r_loanjob: 'ତୁରନ୍ତ ଲୋନ୍ କିମ୍ବା ଘରେ ବସି ରୋଜଗାରର ଲୋଭ ଅଛି।',
+    r_invest: 'ନିଶ୍ଚିତ ଲାଭ କିମ୍ବା ଟଙ୍କା ଦୁଇଗୁଣ ହେବାର ପ୍ରତିଶ୍ରୁତି ଅଛି।',
+    r_qr: 'QR କୋଡ୍ ସ୍କାନ୍ କରିବାକୁ କୁହାଯାଉଛି। ସ୍କାନ୍ କଲେ ଟଙ୍କା ଯାଏ, ଆସେ ନାହିଁ।',
+    r_support: 'ଏକ ଅଜଣା ନମ୍ବରକୁ ଫୋନ୍ କିମ୍ବା WhatsApp କରିବାକୁ କୁହାଯାଉଛି।',
+  },
+  hi: {
+    hello: 'नमस्ते',
+    splashHint: 'आगे बढ़ने के लिए छुएँ',
+    loginTitle: 'स्वागत है',
+    nameLabel: 'आपका नाम (चाहें तो)',
+    signIn: 'प्रवेश करें',
+    guest: 'अतिथि के रूप में आगे बढ़ें',
+    loginNote: 'किसी पासवर्ड, OTP या मोबाइल नंबर की ज़रूरत नहीं। आपका नाम सिर्फ़ इसी फ़ोन में रहता है।',
+    signOut: 'बाहर निकलें',
+    tipTitle: 'आज की सुरक्षा सलाह',
+    tileHelp: 'ठगी हो जाए तो क्या करें',
+    navLearn: 'सीखें',
+    tabScams: 'ठगी के प्रकार',
+    tabWords: 'बैंक के शब्द',
+    tabRules: 'सुनहरे नियम',
+    tabQuiz: 'अभ्यास',
+    tabHelp: 'ठगी हो गई तो',
+    learnTitle: 'डिजिटल सुरक्षा सीखें',
+    whatToDo: 'क्या करें',
+    learnMore: 'इस तरह की ठगी के बारे में जानें',
+    quizIntro: 'मैसेज पढ़कर बताइए कि यह ठगी है या सही लगता है।',
+    quizScam: 'ठगी',
+    quizOk: 'सही लगता है',
+    quizRight: 'सही जवाब!',
+    quizWrong: 'सही नहीं।',
+    quizNext: 'अगला',
+    quizScore: 'आपका स्कोर',
+    quizAgain: 'फिर से खेलें',
+    quizOkWhy: 'इसमें जल्दबाज़ी, लिंक या गुप्त जानकारी की माँग नहीं है। फिर भी शक हो तो बैंक के आधिकारिक ऐप से जाँचें।',
+    r_authority: 'पुलिस, CBI या सरकारी अधिकारी के नाम पर डराया जा रहा है। ये लोग फ़ोन या वीडियो कॉल पर पैसे नहीं माँगते।',
+    r_bill: 'बिजली कटने की धमकी है। यह ठगी का जाना-पहचाना तरीक़ा है।',
+    r_loanjob: 'तुरंत लोन या घर बैठे कमाई का लालच दिया गया है।',
+    r_invest: 'पक्के मुनाफ़े या पैसे दोगुने होने का वादा है।',
+    r_qr: 'QR कोड स्कैन करने को कहा गया है। स्कैन करने पर पैसे जाते हैं, आते नहीं।',
+    r_support: 'किसी अनजान नंबर पर कॉल या WhatsApp करने को कहा गया है।',
+  },
+  bn: {
+    hello: 'নমস্কার',
+    splashHint: 'এগিয়ে যেতে ছুঁয়ে দিন',
+    loginTitle: 'স্বাগতম',
+    nameLabel: 'আপনার নাম (ইচ্ছা হলে)',
+    signIn: 'প্রবেশ করুন',
+    guest: 'অতিথি হিসেবে এগিয়ে যান',
+    loginNote: 'কোনো পাসওয়ার্ড, OTP বা মোবাইল নম্বর লাগে না। আপনার নাম শুধু এই ফোনেই থাকে।',
+    signOut: 'বেরিয়ে যান',
+    tipTitle: 'আজকের সুরক্ষা পরামর্শ',
+    tileHelp: 'প্রতারণা হলে কী করবেন',
+    navLearn: 'শিখুন',
+    tabScams: 'প্রতারণার ধরন',
+    tabWords: 'ব্যাঙ্কের শব্দ',
+    tabRules: 'সোনালি নিয়ম',
+    tabQuiz: 'অনুশীলন',
+    tabHelp: 'প্রতারণা হলে',
+    learnTitle: 'ডিজিটাল সুরক্ষা শিখুন',
+    whatToDo: 'কী করবেন',
+    learnMore: 'এই ধরনের প্রতারণা সম্পর্কে জানুন',
+    quizIntro: 'মেসেজ পড়ে বলুন এটা প্রতারণা নাকি ঠিক মনে হচ্ছে।',
+    quizScam: 'প্রতারণা',
+    quizOk: 'ঠিক মনে হচ্ছে',
+    quizRight: 'ঠিক উত্তর!',
+    quizWrong: 'ঠিক নয়।',
+    quizNext: 'পরের',
+    quizScore: 'আপনার স্কোর',
+    quizAgain: 'আবার খেলুন',
+    quizOkWhy: 'এতে তাড়াহুড়ো, লিংক বা গোপন তথ্য চাওয়া নেই। তবু সন্দেহ হলে ব্যাঙ্কের official app থেকে যাচাই করুন।',
+    r_authority: 'পুলিশ, CBI বা সরকারি অফিসারের নামে ভয় দেখানো হচ্ছে। এঁরা ফোন বা ভিডিও কলে টাকা চান না।',
+    r_bill: 'বিদ্যুৎ কেটে দেওয়ার হুমকি আছে। এটি প্রতারণার পরিচিত ধরন।',
+    r_loanjob: 'তাৎক্ষণিক লোন বা ঘরে বসে আয়ের লোভ দেখানো হয়েছে।',
+    r_invest: 'নিশ্চিত লাভ বা টাকা দ্বিগুণের প্রতিশ্রুতি আছে।',
+    r_qr: 'QR কোড স্ক্যান করতে বলা হয়েছে। স্ক্যান করলে টাকা যায়, আসে না।',
+    r_support: 'অচেনা নম্বরে ফোন বা WhatsApp করতে বলা হয়েছে।',
+  },
+  te: {
+    hello: 'నమస్కారం',
+    splashHint: 'ముందుకు వెళ్లడానికి తాకండి',
+    loginTitle: 'స్వాగతం',
+    nameLabel: 'మీ పేరు (ఇష్టమైతే)',
+    signIn: 'ప్రవేశించండి',
+    guest: 'అతిథిగా కొనసాగండి',
+    loginNote: 'పాస్‌వర్డ్, OTP లేదా మొబైల్ నంబర్ అవసరం లేదు. మీ పేరు ఈ ఫోన్‌లోనే ఉంటుంది.',
+    signOut: 'నిష్క్రమించండి',
+    tipTitle: 'ఈ రోజు భద్రతా సలహా',
+    tileHelp: 'మోసం జరిగితే ఏమి చేయాలి',
+    navLearn: 'నేర్చుకోండి',
+    tabScams: 'మోసాల రకాలు',
+    tabWords: 'బ్యాంక్ పదాలు',
+    tabRules: 'బంగారు నియమాలు',
+    tabQuiz: 'సాధన',
+    tabHelp: 'మోసం జరిగితే',
+    learnTitle: 'డిజిటల్ భద్రత నేర్చుకోండి',
+    whatToDo: 'ఏమి చేయాలి',
+    learnMore: 'ఈ రకం మోసం గురించి తెలుసుకోండి',
+    quizIntro: 'మెసేజ్ చదివి ఇది మోసమా లేక సరైనదిగా అనిపిస్తోందా చెప్పండి.',
+    quizScam: 'మోసం',
+    quizOk: 'సరైనదిగా అనిపిస్తోంది',
+    quizRight: 'సరైన సమాధానం!',
+    quizWrong: 'సరైనది కాదు.',
+    quizNext: 'తరువాత',
+    quizScore: 'మీ స్కోరు',
+    quizAgain: 'మళ్ళీ ఆడండి',
+    quizOkWhy: 'ఇందులో తొందర, లింక్ లేదా రహస్య వివరాల అభ్యర్థన లేదు. అయినా అనుమానం ఉంటే బ్యాంక్ official app ద్వారా నిర్ధారించుకోండి.',
+    r_authority: 'పోలీస్, CBI లేదా ప్రభుత్వ అధికారి పేరుతో భయపెడుతున్నారు. వీరు ఫోన్ లేదా వీడియో కాల్‌లో డబ్బు అడగరు.',
+    r_bill: 'కరెంట్ కట్ చేస్తామని బెదిరింపు ఉంది. ఇది తెలిసిన మోసం పద్ధతి.',
+    r_loanjob: 'వెంటనే లోన్ లేదా ఇంట్లో కూర్చుని సంపాదన అనే ఆశ చూపారు.',
+    r_invest: 'ఖచ్చితమైన లాభం లేదా డబ్బు రెట్టింపు అనే వాగ్దానం ఉంది.',
+    r_qr: 'QR కోడ్ స్కాన్ చేయమని చెప్పారు. స్కాన్ చేస్తే డబ్బు వెళ్తుంది, రాదు.',
+    r_support: 'తెలియని నంబర్‌కు కాల్ లేదా WhatsApp చేయమని చెప్పారు.',
+  },
+};
+
+// ---- i18n.js ----
+// UI strings for the four prototype languages.
+// NOTE: written by an AI model. They need review by native speakers before any real pilot.
+
+const STRINGS = {
+  or: {
+    start: 'କହିବା ଆରମ୍ଭ କରନ୍ତୁ',
+    chooseLang: 'ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ',
+    continue: 'ଆଗକୁ ବଢ଼ନ୍ତୁ',
+    greeting: 'ନମସ୍କାର! ଆପଣଙ୍କୁ କେଉଁ ବିଷୟରେ ସାହାଯ୍ୟ ଦରକାର କହନ୍ତୁ। ଆପଣ ନିଜ ଭାଷାରେ ସହଜରେ କହିପାରିବେ।',
+    tapToSpeak: 'କହିବା ପାଇଁ ମାଇକ୍ ଦବାନ୍ତୁ',
+    listening: 'ଶୁଣୁଛି… କହନ୍ତୁ',
+    stop: 'ବନ୍ଦ କରନ୍ତୁ',
+    heard: 'ମୁଁ ଏହା ଶୁଣିଲି:',
+    confirmQ: 'ମୁଁ ଆପଣଙ୍କୁ ଠିକ୍ ବୁଝିଲି କି?',
+    yes: 'ହଁ, ଠିକ୍ ଅଛି',
+    edit: 'ବଦଳାନ୍ତୁ',
+    useThis: 'ଏହାକୁ ବ୍ୟବହାର କରନ୍ତୁ',
+    original: 'ମୂଳ ଶୁଣାଯାଇଥିବା ଲେଖା:',
+    speakAgain: 'ପୁଣି କହନ୍ତୁ',
+    checkMessage: 'ମେସେଜ୍ ଯାଞ୍ଚ କରନ୍ତୁ',
+    typeInstead: 'କିମ୍ବା ଏଠାରେ ଲେଖନ୍ତୁ',
+    send: 'ପଠାନ୍ତୁ',
+    play: 'ଶୁଣନ୍ତୁ',
+    slow: 'ଧୀରେ ଶୁଣନ୍ତୁ',
+    stopAudio: 'ଅଡିଓ ବନ୍ଦ କରନ୍ତୁ',
+    thinking: 'ଭାବୁଛି…',
+    tryAsking: 'ଆପଣ ଏହା ପଚାରିପାରିବେ:',
+    demoBanner: 'ଡେମୋ ମୋଡ୍: ଏହା ପୂର୍ବରୁ ଲେଖାଯାଇଥିବା ନମୁନା ଉତ୍ତର, AI ନୁହେଁ।',
+    noMic: 'ଏହି ବ୍ରାଉଜରରେ କହି ଲେଖିବା ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି ତଳେ ଲେଖି ପଚାରନ୍ତୁ।',
+    micBlocked: 'ମାଇକ୍ ଅନୁମତି ମିଳିଲା ନାହିଁ। ଆପଣ ତଳେ ଲେଖି ପଚାରିପାରିବେ।',
+    noLang: 'ଏହି ଭାଷାରେ କହି ଲେଖିବା ଏହି ବ୍ରାଉଜରରେ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି ଲେଖି ପଚାରନ୍ତୁ।',
+    noVoice: 'ଏହି ଫୋନରେ ଏହି ଭାଷାର ସ୍ୱର ମିଳିଲା ନାହିଁ। ଆପଣ ଉତ୍ତର ପଢ଼ିପାରିବେ।',
+    noisy: 'ଆଖପାଖରେ ଶବ୍ଦ ଅଛି। ଦୟାକରି ଶାନ୍ତ ଜାଗାକୁ ଯାଆନ୍ତୁ ଏବଂ ଧୀରେ କହନ୍ତୁ।',
+    unclear: 'ମୁଁ ବୁଝିପାରିଲି ନାହିଁ। ଛୋଟ ବାକ୍ୟରେ ପୁଣି କହିବେ କି?',
+    networkErr: 'ଇଣ୍ଟରନେଟ୍ ନାହିଁ, ତେଣୁ ଉତ୍ତର ତିଆରି ହେଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+    retry: 'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ',
+    navHome: 'ମୂଳ ପୃଷ୍ଠା',
+    navCheck: 'ମେସେଜ୍ ଯାଞ୍ଚ',
+    navHistory: 'ଇତିହାସ',
+    checkerTitle: 'SMS / WhatsApp ମେସେଜ୍ ଯାଞ୍ଚ କରନ୍ତୁ',
+    pasteHere: 'ଏଠାରେ ମେସେଜ୍ ପେଷ୍ଟ କରନ୍ତୁ କିମ୍ବା କୁହନ୍ତୁ',
+    analyze: 'ଯାଞ୍ଚ କରନ୍ତୁ',
+    dictate: 'କହି ଲେଖନ୍ତୁ',
+    sample: 'ନମୁନା ମେସେଜ୍ ଚେଷ୍ଟା କରନ୍ତୁ',
+    why: 'କାରଣ',
+    next: 'ଏବେ କ’ଣ କରିବେ',
+    risk: 'ବିପଦର ସଙ୍କେତ ମିଳିଲା',
+    verify: 'ଯାଞ୍ଚ ଦରକାର',
+    none: 'କୌଣସି ସ୍ପଷ୍ଟ ଚେତାବନୀ ମିଳିଲା ନାହିଁ',
+    noneNote: 'ଏହାର ଅର୍ଥ ମେସେଜ୍ ଠିକ୍ ବୋଲି ନୁହେଁ। ଲିଙ୍କ୍ କିମ୍ବା OTP ମାଗିଲେ ସାବଧାନ ରୁହନ୍ତୁ।',
+    limit: 'ଏହା ନିୟମ ଆଧାରିତ ଯାଞ୍ଚ, AI ନୁହେଁ। ମେସେଜ୍ ଠିକ୍ ନା ଠକେଇ ତାହା ନିଶ୍ଚିତ କହିପାରିବ ନାହିଁ।',
+    safety: 'ମୁଁ କେବେ ଆପଣଙ୍କ OTP, UPI PIN କିମ୍ବା ପାସୱାର୍ଡ ମାଗିବି ନାହିଁ।',
+    reportTitle: 'ଠକେଇର ରିପୋର୍ଟ କରନ୍ତୁ',
+    reportText: 'ଆପଣଙ୍କ ବ୍ୟାଙ୍କକୁ ଜଣାନ୍ତୁ, 1930 ରେ ଫୋନ୍ କରନ୍ତୁ କିମ୍ବା cybercrime.gov.in ଦେଖନ୍ତୁ।',
+    historyTitle: 'ପୂର୍ବ କଥାବାର୍ତ୍ତା',
+    historyNote: 'ଏସବୁ କେବଳ ଏହି ଫୋନରେ ସଞ୍ଚିତ ହୁଏ।',
+    empty: 'ଏପର୍ଯ୍ୟନ୍ତ କିଛି ନାହିଁ।',
+    clear: 'ସବୁ ଲିଭାନ୍ତୁ',
+    clearSure: 'ସବୁ ଲିଭାଇବେ?',
+    cancel: 'ବାତିଲ',
+    back: 'ପଛକୁ',
+    r_urgency: 'ତରବର କିମ୍ବା ଧମକ: ‘ଆକାଉଣ୍ଟ ବନ୍ଦ ହୋଇଯିବ’ ଭଳି କଥା ଭୟ ସୃଷ୍ଟି କରିବା ପାଇଁ।',
+    r_link: 'ଏଥିରେ ଲିଙ୍କ୍ ଅଛି। ଅଜଣା ଲିଙ୍କ୍ ନକଲି ୱେବସାଇଟ୍‌କୁ ନେଇପାରେ।',
+    r_otp: 'ଏହା OTP, PIN କିମ୍ବା ପାସୱାର୍ଡ ମାଗୁଛି। ପ୍ରକୃତ ବ୍ୟାଙ୍କ କେବେ ମାଗେ ନାହିଁ।',
+    r_kyc: 'KYC ଅପଡେଟ୍ କଥା ଅଛି। ବ୍ୟାଙ୍କର ପ୍ରକୃତ KYC ବ୍ୟାଙ୍କ ଆପ୍ କିମ୍ବା ଶାଖାରେ ହୁଏ।',
+    r_payment: 'ଟଙ୍କା ପଠାଇବା କିମ୍ବା ଟଙ୍କା ପାଇବା ପାଇଁ ‘ଗ୍ରହଣ’ କରିବାକୁ କୁହାଯାଉଛି।',
+    r_prize: 'ପୁରସ୍କାର, ଲଟେରୀ କିମ୍ବା ମାଗଣା ଟଙ୍କାର ପ୍ରତିଶ୍ରୁତି ଅଛି।',
+    r_app: 'କୌଣସି ଆପ୍ କିମ୍ବା ଫାଇଲ୍ ଇନଷ୍ଟଲ୍ କରିବାକୁ କୁହାଯାଉଛି।',
+    next_risk: 'କୌଣସି ଲିଙ୍କ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ ନାହିଁ, OTP ଦିଅନ୍ତୁ ନାହିଁ। ବ୍ୟାଙ୍କର official app କିମ୍ବା କାର୍ଡ/ପାସବୁକ୍‌ରେ ଛପା ନମ୍ବରରୁ ଯାଞ୍ଚ କରନ୍ତୁ। ଯଦି ତଥ୍ୟ ଦେଇଛନ୍ତି କିମ୍ବା ଟଙ୍କା ପଠାଇଛନ୍ତି, ତୁରନ୍ତ ବ୍ୟାଙ୍କ ଏବଂ 1930 କୁ ଜଣାନ୍ତୁ।',
+    next_verify: 'ତରବର କରନ୍ତୁ ନାହିଁ। ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ ନାହିଁ। ବ୍ୟାଙ୍କର official app କିମ୍ବା ଶାଖାରୁ ଯାଞ୍ଚ କରନ୍ତୁ, କିମ୍ବା ଜଣେ ଭରସାଯୋଗ୍ୟ ବ୍ୟକ୍ତିଙ୍କୁ ଦେଖାନ୍ତୁ।',
+    next_none: 'ତଥାପି ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ ନାହିଁ ଏବଂ OTP କିମ୍ବା PIN କାହାକୁ ଦିଅନ୍ତୁ ନାହିଁ। ସନ୍ଦେହ ହେଲେ ବ୍ୟାଙ୍କର official app ରୁ ଯାଞ୍ଚ କରନ୍ତୁ।',
+  },
+  hi: {
+    start: 'बोलना शुरू करें',
+    chooseLang: 'अपनी भाषा चुनें',
+    continue: 'आगे बढ़ें',
+    greeting: 'नमस्ते! बताइए, आपको किस बात में मदद चाहिए? आप अपनी भाषा में सहज रूप से बोल सकते हैं।',
+    tapToSpeak: 'बोलने के लिए माइक दबाएँ',
+    listening: 'सुन रहा हूँ… बोलिए',
+    stop: 'रोकें',
+    heard: 'मैंने यह सुना:',
+    confirmQ: 'क्या मैंने आपको सही समझा?',
+    yes: 'हाँ, सही है',
+    edit: 'बदलें',
+    useThis: 'यही इस्तेमाल करें',
+    original: 'सुना हुआ मूल पाठ:',
+    speakAgain: 'फिर से बोलें',
+    checkMessage: 'मैसेज जाँचें',
+    typeInstead: 'या यहाँ लिखें',
+    send: 'भेजें',
+    play: 'सुनें',
+    slow: 'धीरे सुनें',
+    stopAudio: 'आवाज़ बंद करें',
+    thinking: 'सोच रहा हूँ…',
+    tryAsking: 'आप ये पूछ सकते हैं:',
+    demoBanner: 'डेमो मोड: ये पहले से लिखे नमूना जवाब हैं, AI नहीं।',
+    noMic: 'इस ब्राउज़र में बोलकर लिखना उपलब्ध नहीं है। कृपया नीचे लिखकर पूछें।',
+    micBlocked: 'माइक की अनुमति नहीं मिली। आप नीचे लिखकर पूछ सकते हैं।',
+    noLang: 'इस भाषा में बोलकर लिखना इस ब्राउज़र में उपलब्ध नहीं है। कृपया लिखकर पूछें।',
+    noVoice: 'इस फ़ोन पर इस भाषा की आवाज़ नहीं मिली। आप जवाब पढ़ सकते हैं।',
+    noisy: 'आसपास शोर है। कृपया शांत जगह जाएँ और धीरे बोलें।',
+    unclear: 'मैं समझ नहीं पाया। क्या आप छोटे वाक्य में फिर से बता सकते हैं?',
+    networkErr: 'इंटरनेट नहीं है, इसलिए जवाब नहीं बन सका। कृपया दोबारा कोशिश करें।',
+    retry: 'दोबारा कोशिश करें',
+    navHome: 'होम',
+    navCheck: 'मैसेज जाँच',
+    navHistory: 'इतिहास',
+    checkerTitle: 'SMS / WhatsApp मैसेज जाँचें',
+    pasteHere: 'यहाँ मैसेज चिपकाएँ या बोलें',
+    analyze: 'जाँचें',
+    dictate: 'बोलकर डालें',
+    sample: 'नमूना मैसेज आज़माएँ',
+    why: 'कारण',
+    next: 'अब क्या करें',
+    risk: 'जोखिम के संकेत मिले',
+    verify: 'पुष्टि ज़रूरी है',
+    none: 'कोई स्पष्ट चेतावनी नहीं मिली',
+    noneNote: 'इसका मतलब यह नहीं कि मैसेज असली है। लिंक या OTP माँगे जाने पर सावधान रहें।',
+    limit: 'यह नियमों पर आधारित जाँच है, AI नहीं। यह पक्का नहीं बता सकती कि मैसेज असली है या नकली।',
+    safety: 'मैं कभी आपका OTP, UPI PIN या पासवर्ड नहीं माँगूँगा।',
+    reportTitle: 'धोखाधड़ी की रिपोर्ट करें',
+    reportText: 'अपने बैंक को बताएँ, 1930 पर कॉल करें या cybercrime.gov.in पर जाएँ।',
+    historyTitle: 'पिछली बातचीत',
+    historyNote: 'ये केवल इस फ़ोन में सहेजे जाते हैं।',
+    empty: 'अभी कुछ नहीं है।',
+    clear: 'सब मिटाएँ',
+    clearSure: 'सब मिटा दें?',
+    cancel: 'रद्द करें',
+    back: 'वापस',
+    r_urgency: 'जल्दबाज़ी या धमकी: ‘खाता बंद हो जाएगा’ जैसी बातें डर पैदा करने के लिए होती हैं।',
+    r_link: 'इसमें लिंक है। अनजान लिंक नकली वेबसाइट पर ले जा सकता है।',
+    r_otp: 'यह OTP, PIN या पासवर्ड माँगता है। असली बैंक कभी नहीं माँगता।',
+    r_kyc: 'KYC अपडेट की बात है। बैंक की असली KYC प्रक्रिया बैंक ऐप या शाखा में होती है।',
+    r_payment: 'पैसे भेजने या पैसे पाने के लिए ‘स्वीकार’ करने को कहा गया है।',
+    r_prize: 'इनाम, लॉटरी या मुफ़्त पैसे का वादा है।',
+    r_app: 'किसी ऐप या फ़ाइल को इंस्टॉल करने को कहा गया है।',
+    next_risk: 'लिंक पर क्लिक न करें और OTP न दें। बैंक के आधिकारिक ऐप या कार्ड/पासबुक पर छपे नंबर से पुष्टि करें। अगर आपने जानकारी दे दी है या पैसे भेज दिए हैं, तुरंत बैंक और 1930 पर बताएँ।',
+    next_verify: 'जल्दबाज़ी न करें। लिंक न खोलें। बैंक के आधिकारिक ऐप या शाखा से पुष्टि करें, या किसी भरोसेमंद व्यक्ति को दिखाएँ।',
+    next_none: 'फिर भी लिंक न खोलें और OTP या PIN किसी को न दें। शक हो तो बैंक के आधिकारिक ऐप से पुष्टि करें।',
+  },
+  bn: {
+    start: 'বলা শুরু করুন',
+    chooseLang: 'আপনার ভাষা বেছে নিন',
+    continue: 'এগিয়ে যান',
+    greeting: 'নমস্কার! বলুন, আপনার কী বিষয়ে সাহায্য দরকার। আপনি নিজের ভাষায় সহজভাবে বলতে পারেন।',
+    tapToSpeak: 'বলতে মাইক চাপুন',
+    listening: 'শুনছি… বলুন',
+    stop: 'থামান',
+    heard: 'আমি এটা শুনেছি:',
+    confirmQ: 'আমি কি আপনাকে ঠিক বুঝেছি?',
+    yes: 'হ্যাঁ, ঠিক আছে',
+    edit: 'বদলান',
+    useThis: 'এটাই ব্যবহার করুন',
+    original: 'মূল শোনা লেখা:',
+    speakAgain: 'আবার বলুন',
+    checkMessage: 'মেসেজ যাচাই করুন',
+    typeInstead: 'অথবা এখানে লিখুন',
+    send: 'পাঠান',
+    play: 'শুনুন',
+    slow: 'ধীরে শুনুন',
+    stopAudio: 'আওয়াজ বন্ধ করুন',
+    thinking: 'ভাবছি…',
+    tryAsking: 'আপনি এগুলো জিজ্ঞাসা করতে পারেন:',
+    demoBanner: 'ডেমো মোড: এগুলো আগে থেকে লেখা নমুনা উত্তর, AI নয়।',
+    noMic: 'এই ব্রাউজারে বলে লেখা যাচ্ছে না। অনুগ্রহ করে নিচে লিখে জিজ্ঞাসা করুন।',
+    micBlocked: 'মাইকের অনুমতি পাওয়া যায়নি। আপনি নিচে লিখে জিজ্ঞাসা করতে পারেন।',
+    noLang: 'এই ভাষায় বলে লেখা এই ব্রাউজারে পাওয়া যাচ্ছে না। অনুগ্রহ করে লিখে জিজ্ঞাসা করুন।',
+    noVoice: 'এই ফোনে এই ভাষার কণ্ঠস্বর পাওয়া যায়নি। আপনি উত্তরটি পড়তে পারেন।',
+    noisy: 'আশপাশে শব্দ বেশি। দয়া করে শান্ত জায়গায় যান এবং ধীরে বলুন।',
+    unclear: 'আমি বুঝতে পারিনি। ছোট বাক্যে আবার বলবেন?',
+    networkErr: 'ইন্টারনেট নেই, তাই উত্তর তৈরি হয়নি। আবার চেষ্টা করুন।',
+    retry: 'আবার চেষ্টা করুন',
+    navHome: 'হোম',
+    navCheck: 'মেসেজ যাচাই',
+    navHistory: 'ইতিহাস',
+    checkerTitle: 'SMS / WhatsApp মেসেজ যাচাই করুন',
+    pasteHere: 'এখানে মেসেজ পেস্ট করুন বা বলুন',
+    analyze: 'যাচাই করুন',
+    dictate: 'বলে লিখুন',
+    sample: 'নমুনা মেসেজ চেষ্টা করুন',
+    why: 'কারণ',
+    next: 'এখন কী করবেন',
+    risk: 'ঝুঁকির লক্ষণ পাওয়া গেছে',
+    verify: 'যাচাই করা দরকার',
+    none: 'স্পষ্ট কোনো সতর্কতা পাওয়া যায়নি',
+    noneNote: 'এর মানে এই নয় যে মেসেজটি আসল। লিংক বা OTP চাইলে সতর্ক থাকুন।',
+    limit: 'এটি নিয়ম-ভিত্তিক যাচাই, AI নয়। মেসেজটি আসল না নকল তা নিশ্চিত করে বলতে পারে না।',
+    safety: 'আমি কখনও আপনার OTP, UPI PIN বা পাসওয়ার্ড চাইব না।',
+    reportTitle: 'প্রতারণার রিপোর্ট করুন',
+    reportText: 'আপনার ব্যাঙ্ককে জানান, 1930 নম্বরে ফোন করুন বা cybercrime.gov.in দেখুন।',
+    historyTitle: 'আগের কথোপকথন',
+    historyNote: 'এগুলো শুধু এই ফোনে সংরক্ষিত থাকে।',
+    empty: 'এখনও কিছু নেই।',
+    clear: 'সব মুছুন',
+    clearSure: 'সব মুছে ফেলবেন?',
+    cancel: 'বাতিল',
+    back: 'পিছনে',
+    r_urgency: 'তাড়াহুড়ো বা ভয় দেখানো: ‘অ্যাকাউন্ট বন্ধ হয়ে যাবে’ ধরনের কথা ভয় ধরানোর জন্য।',
+    r_link: 'এতে লিংক আছে। অচেনা লিংক নকল ওয়েবসাইটে নিয়ে যেতে পারে।',
+    r_otp: 'এটি OTP, PIN বা পাসওয়ার্ড চাইছে। আসল ব্যাঙ্ক কখনও চায় না।',
+    r_kyc: 'KYC আপডেটের কথা আছে। ব্যাঙ্কের আসল KYC ব্যাঙ্কের অ্যাপ বা শাখায় হয়।',
+    r_payment: 'টাকা পাঠাতে বা টাকা পেতে ‘গ্রহণ’ করতে বলা হয়েছে।',
+    r_prize: 'পুরস্কার, লটারি বা বিনামূল্যে টাকার প্রতিশ্রুতি আছে।',
+    r_app: 'কোনো অ্যাপ বা ফাইল ইনস্টল করতে বলা হয়েছে।',
+    next_risk: 'কোনো লিংকে ক্লিক করবেন না, OTP দেবেন না। ব্যাঙ্কের official app বা কার্ড/পাসবইয়ে ছাপা নম্বর থেকে যাচাই করুন। তথ্য দিয়ে ফেললে বা টাকা পাঠালে সঙ্গে সঙ্গে ব্যাঙ্ক ও 1930 নম্বরে জানান।',
+    next_verify: 'তাড়াহুড়ো করবেন না। লিংক খুলবেন না। ব্যাঙ্কের official app বা শাখা থেকে যাচাই করুন, অথবা বিশ্বস্ত কাউকে দেখান।',
+    next_none: 'তবুও লিংক খুলবেন না এবং OTP বা PIN কাউকে দেবেন না। সন্দেহ হলে ব্যাঙ্কের official app থেকে যাচাই করুন।',
+  },
+  te: {
+    start: 'మాట్లాడటం ప్రారంభించండి',
+    chooseLang: 'మీ భాషను ఎంచుకోండి',
+    continue: 'ముందుకు వెళ్లండి',
+    greeting: 'నమస్కారం! మీకు ఏ విషయంలో సహాయం కావాలో చెప్పండి. మీరు మీ భాషలో సహజంగా మాట్లాడవచ్చు.',
+    tapToSpeak: 'మాట్లాడటానికి మైక్ నొక్కండి',
+    listening: 'వింటున్నాను… చెప్పండి',
+    stop: 'ఆపండి',
+    heard: 'నేను విన్నది:',
+    confirmQ: 'నేను మిమ్మల్ని సరిగ్గా అర్థం చేసుకున్నానా?',
+    yes: 'అవును, సరిగ్గా ఉంది',
+    edit: 'మార్చండి',
+    useThis: 'దీన్నే ఉపయోగించండి',
+    original: 'మొదట విన్న పాఠం:',
+    speakAgain: 'మళ్ళీ చెప్పండి',
+    checkMessage: 'మెసేజ్ తనిఖీ చేయండి',
+    typeInstead: 'లేదా ఇక్కడ రాయండి',
+    send: 'పంపండి',
+    play: 'వినండి',
+    slow: 'నెమ్మదిగా వినండి',
+    stopAudio: 'ఆడియో ఆపండి',
+    thinking: 'ఆలోచిస్తున్నాను…',
+    tryAsking: 'మీరు ఇవి అడగవచ్చు:',
+    demoBanner: 'డెమో మోడ్: ఇవి ముందుగా రాసిన నమూనా సమాధానాలు, AI కాదు.',
+    noMic: 'ఈ బ్రౌజర్‌లో మాట్లాడి రాయడం అందుబాటులో లేదు. దయచేసి కింద రాసి అడగండి.',
+    micBlocked: 'మైక్ అనుమతి లభించలేదు. మీరు కింద రాసి అడగవచ్చు.',
+    noLang: 'ఈ భాషలో మాట్లాడి రాయడం ఈ బ్రౌజర్‌లో అందుబాటులో లేదు. దయచేసి రాసి అడగండి.',
+    noVoice: 'ఈ ఫోన్‌లో ఈ భాష స్వరం దొరకలేదు. మీరు సమాధానం చదవవచ్చు.',
+    noisy: 'చుట్టూ శబ్దం ఎక్కువగా ఉంది. దయచేసి నిశ్శబ్ద ప్రదేశానికి వెళ్లి నెమ్మదిగా మాట్లాడండి.',
+    unclear: 'నాకు అర్థం కాలేదు. చిన్న వాక్యంలో మళ్ళీ చెప్పగలరా?',
+    networkErr: 'ఇంటర్నెట్ లేదు, అందుకే సమాధానం తయారు కాలేదు. దయచేసి మళ్ళీ ప్రయత్నించండి.',
+    retry: 'మళ్ళీ ప్రయత్నించండి',
+    navHome: 'హోమ్',
+    navCheck: 'మెసేజ్ తనిఖీ',
+    navHistory: 'చరిత్ర',
+    checkerTitle: 'SMS / WhatsApp మెసేజ్ తనిఖీ',
+    pasteHere: 'ఇక్కడ మెసేజ్ పేస్ట్ చేయండి లేదా చెప్పండి',
+    analyze: 'తనిఖీ చేయండి',
+    dictate: 'మాట్లాడి రాయండి',
+    sample: 'నమూనా మెసేజ్ ప్రయత్నించండి',
+    why: 'కారణాలు',
+    next: 'ఇప్పుడు ఏమి చేయాలి',
+    risk: 'ప్రమాద సూచనలు కనిపించాయి',
+    verify: 'నిర్ధారణ అవసరం',
+    none: 'స్పష్టమైన హెచ్చరికలు కనిపించలేదు',
+    noneNote: 'అంటే ఈ మెసేజ్ నిజమైనదని కాదు. లింక్ లేదా OTP అడిగితే జాగ్రత్త.',
+    limit: 'ఇది నియమాల ఆధారిత తనిఖీ, AI కాదు. మెసేజ్ నిజమైనదా మోసమా అని ఖచ్చితంగా చెప్పలేదు.',
+    safety: 'నేను ఎప్పుడూ మీ OTP, UPI PIN లేదా పాస్‌వర్డ్ అడగను.',
+    reportTitle: 'మోసాన్ని నివేదించండి',
+    reportText: 'మీ బ్యాంక్‌కు తెలియజేయండి, 1930కి కాల్ చేయండి లేదా cybercrime.gov.in చూడండి.',
+    historyTitle: 'గత సంభాషణలు',
+    historyNote: 'ఇవి ఈ ఫోన్‌లో మాత్రమే నిల్వ అవుతాయి.',
+    empty: 'ఇంకా ఏమీ లేదు.',
+    clear: 'అన్నీ తొలగించండి',
+    clearSure: 'అన్నీ తొలగించాలా?',
+    cancel: 'రద్దు చేయండి',
+    back: 'వెనుకకు',
+    r_urgency: 'తొందర లేదా బెదిరింపు: ‘ఖాతా మూసివేయబడుతుంది’ వంటి మాటలు భయపెట్టడానికి.',
+    r_link: 'ఇందులో లింక్ ఉంది. తెలియని లింక్ నకిలీ వెబ్‌సైట్‌కు తీసుకెళ్లవచ్చు.',
+    r_otp: 'ఇది OTP, PIN లేదా పాస్‌వర్డ్ అడుగుతోంది. నిజమైన బ్యాంక్ ఎప్పుడూ అడగదు.',
+    r_kyc: 'KYC అప్‌డేట్ గురించి ఉంది. బ్యాంక్ అసలు KYC బ్యాంక్ యాప్ లేదా శాఖలో జరుగుతుంది.',
+    r_payment: 'డబ్బు పంపమని లేదా డబ్బు పొందడానికి ‘అంగీకరించమని’ చెప్పారు.',
+    r_prize: 'బహుమతి, లాటరీ లేదా ఉచిత డబ్బు వాగ్దానం ఉంది.',
+    r_app: 'ఏదైనా యాప్ లేదా ఫైల్ ఇన్‌స్టాల్ చేయమని చెప్పారు.',
+    next_risk: 'ఏ లింక్‌ను క్లిక్ చేయకండి, OTP ఇవ్వకండి. బ్యాంక్ official app లేదా కార్డ్/పాస్‌బుక్‌పై ఉన్న నంబర్ ద్వారా నిర్ధారించుకోండి. వివరాలు ఇచ్చినా లేదా డబ్బు పంపినా వెంటనే బ్యాంక్‌కు, 1930కి తెలియజేయండి.',
+    next_verify: 'తొందరపడకండి. లింక్ తెరవకండి. బ్యాంక్ official app లేదా శాఖ ద్వారా నిర్ధారించుకోండి, లేదా నమ్మకమైన వ్యక్తికి చూపించండి.',
+    next_none: 'అయినా లింక్ తెరవకండి, OTP లేదా PIN ఎవరికీ ఇవ్వకండి. అనుమానం ఉంటే బ్యాంక్ official app ద్వారా నిర్ధారించుకోండి.',
+  },
+};
+
+for (const code of Object.keys(MORE)) Object.assign(STRINGS[code], MORE[code]);
+
+const STRING_KEYS = Object.keys(STRINGS.or);
+const STRING_LANGS = Object.keys(STRINGS);
+
+function t(lang, key) {
+  const table = STRINGS[lang] || STRINGS.hi;
+  return table[key] ?? STRINGS.hi[key] ?? key;
+}
+
+// ---- analyzer.js ----
+// Rule-based suspicious-message checker. This is NOT AI and NOT a verdict:
+// it looks for common scam warning signs and always says so.
+// Keep in sync with backend/main.py until a trained model replaces both.
+
+const RULES = [
+  { code: 'otp', weight: 3,
+    re: /(?:share|send|enter|give|tell|provide|submit|reply with|forward)\s+(?:your\s+|the\s+|ur\s+)?(?:otp|upi\s*pin|pin|password|cvv|mpin)|(?:otp|pin|password|cvv)\s*(?:bhejo|batao|bataiye|dijiye|dijie|share karo|send karo)|ओटीपी\s*(?:बताएं|बताइए|दें|भेजें|शेयर)|OTP\s*(?:बताएं|दें|भेजें)|OTP\s*(?:ଦିଅନ୍ତୁ|ଦେବେ|କୁହନ୍ତୁ|ପଠାନ୍ତୁ)|OTP\s*(?:দিন|বলুন|পাঠান)|OTP\s*(?:ఇవ్వండి|చెప్పండి|పంపండి)/i },
+  { code: 'app', weight: 3,
+    re: /\.apk\b|install (?:the )?(?:app|apk)|download (?:the )?(?:app|apk)|anydesk|teamviewer|quicksupport|screen ?share|ऐप इंस्टॉल|ऐप डाउनलोड/i },
+  { code: 'link', weight: 2,
+    re: /https?:\/\/|www\.|bit\.ly|tinyurl|goo\.gl|\b[a-z0-9-]+\.(?:xyz|top|click|link|online|site|icu|live|vip|shop)\b/i },
+  { code: 'kyc', weight: 2,
+    re: /kyc|केवाईसी|কেওয়াইসি|কে ওয়াই সি|కేవైసీ|କେୱାଇସି|(?:aadhaar|aadhar|pan)\s+(?:card\s+)?(?:update|link|verification|verify|expire)|(?:आधार|पैन).*(?:अपडेट|लिंक)/i },
+  { code: 'payment', weight: 2,
+    re: /collect request|payment request|request(?:ed)? money|accept (?:the )?(?:request|payment)|(?:send|pay|transfer)\s+(?:rs\.?|₹|inr)\s*\d|refund|cashback|processing fee|registration fee|advance fee|पैसे भेजें|रुपये भेजें|ଟଙ୍କା ପଠାନ୍ତୁ|টাকা পাঠান|డబ్బు పంపండి/i },
+  { code: 'prize', weight: 2,
+    re: /lottery|you(?:'ve| have)? won|congratulations|prize|lucky draw|jackpot|इनाम|लॉटरी|ପୁରସ୍କାର|ଲଟେରୀ|পুরস্কার|লটারি|బహుమతి|లాటరీ/i },
+  { code: 'authority', weight: 2,
+    re: /digital arrest|\b(?:cbi|ncb|narcotics|enforcement directorate|cyber ?cell|trai|customs)\b|police|arrest warrant|money laundering|court notice|पुलिस|सीबीआई|गिरफ्तार|ପୁଲିସ୍|ଗିରଫ|ସିବିଆଇ|পুলিশ|গ্রেফতার|গ্রেপ্তার|పోలీసు|పోలీస్|అరెస్ట్/i },
+  { code: 'bill', weight: 2,
+    re: /(?:electricity|power|bijli|बिजली|ବିଜୁଳି|বিদ্যুৎ|విద్యుత్|కరెంట్)[^.]{0,60}(?:disconnect|cut|tonight|कट|बंद|ବନ୍ଦ|କଟ|বন্ধ|কেটে|కట్|నిలిపివేయ)/i },
+  { code: 'loanjob', weight: 2,
+    re: /instant loan|loan approved|pre-?approved loan|loan app|easy loan|part[- ]time job|work from home|(?:earn|income)\s*(?:rs\.?|₹)?\s*\d|daily (?:income|earning)|(?:like|subscribe)\s*(?:and|&)\s*(?:earn|subscribe)|घर बैठे कमा|ଘରେ ବସି.{0,10}(?:ରୋଜଗାର|ଆୟ)|ঘরে বসে.{0,10}আয়|ఇంట్లో.{0,10}సంపాదన/i },
+  { code: 'invest', weight: 2,
+    re: /guaranteed (?:return|profit)|double your money|crypto|bitcoin|trading group|stock tip|vip group|investment (?:plan|scheme)|high returns?|daily profit|दोगुना|ଦୁଇଗୁଣ|ଦ୍ୱିଗୁଣ|দ্বিগুণ|రెట్టింపు/i },
+  { code: 'qr', weight: 2,
+    re: /scan (?:the |this |our )?qr|qr code[^.]{0,40}(?:receive|claim|refund|get)|(?:receive|claim|get)[^.]{0,40}qr code/i },
+  { code: 'support', weight: 1,
+    re: /call this number|call us (?:on|at)|call\s*\+?\d[\d\s-]{8,}|whatsapp (?:us )?(?:on|at)|contact (?:us )?on whatsapp|customer care number|helpline number/i },
+  { code: 'urgency', weight: 1,
+    re: /urgent|immediately|within\s+\d+\s*(?:hours?|hrs?|minutes?|mins?)|will be (?:blocked|suspended|closed|deactivated)|last (?:chance|warning)|account (?:is )?(?:blocked|suspended)|तुरंत|अभी|बंद हो|ब्लॉक|ଅବିଳମ୍ବେ|ତୁରନ୍ତ|ବନ୍ଦ ହୋଇ|ବ୍ଲକ|এখনই|এক্ষুনি|বন্ধ হয়ে|ব্লক|వెంటనే|మూసివేయ|బ్లాక్|నిలిపివేయ/i },
+];
+
+// level: 'risk' (Potential Risk Detected) | 'verify' (Needs Verification) | 'none' (No Obvious Warning Signs)
+function analyze(raw) {
+  const text = String(raw || '').normalize('NFKC');
+  // "Never share your OTP" is a warning, not a request.
+  const warned = /(?:do not|don't|never)\s+share/i.test(text);
+  const codes = [];
+  let score = 0;
+  for (const rule of RULES) {
+    if (rule.code === 'otp' && warned) continue;
+    if (rule.re.test(text)) {
+      codes.push(rule.code);
+      score += rule.weight;
+    }
+  }
+  const level = score >= 3 ? 'risk' : score >= 1 ? 'verify' : 'none';
+  return { level, codes, score };
+}
+
+// ---- demo.js ----
+// Prewritten sample answers for demo mode. These are NOT AI output.
+// They exist so the voice journey can be shown honestly without a backend.
+// Replace with the FastAPI /api/v1/assist call (see api.js) when an LLM is integrated.
+
+const ANSWERS = {
+  kyc: {
+    or: 'ଚିନ୍ତା କରନ୍ତୁ ନାହିଁ। ଏହି ମେସେଜ୍‌ରେ କିଛି ସନ୍ଦେହଜନକ ଲକ୍ଷଣ ଅଛି। କୌଣସି ଲିଙ୍କ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ ନାହିଁ କିମ୍ବା OTP ଦିଅନ୍ତୁ ନାହିଁ। ଆପଣଙ୍କ ବ୍ୟାଙ୍କର official app କିମ୍ବା website ରୁ ଯାଞ୍ଚ କରନ୍ତୁ।',
+    hi: 'चिंता न करें। इस मैसेज में कुछ संदिग्ध संकेत हैं। किसी लिंक पर क्लिक न करें और OTP न दें। अपने बैंक के आधिकारिक ऐप या वेबसाइट से जाँच करें।',
+    bn: 'চিন্তা করবেন না। এই মেসেজে কিছু সন্দেহজনক লক্ষণ আছে। কোনো লিংকে ক্লিক করবেন না এবং OTP দেবেন না। আপনার ব্যাঙ্কের official app বা website থেকে যাচাই করুন।',
+    te: 'కంగారు పడకండి. ఈ మెసేజ్‌లో కొన్ని అనుమానాస్పద సూచనలు ఉన్నాయి. ఏ లింక్‌ను క్లిక్ చేయకండి, OTP ఇవ్వకండి. మీ బ్యాంక్ official app లేదా website ద్వారా నిర్ధారించుకోండి.',
+  },
+  otp: {
+    or: 'OTP, UPI PIN, ପାସୱାର୍ଡ କିମ୍ବା CVV କାହାକୁ କୁହନ୍ତୁ ନାହିଁ, ବ୍ୟାଙ୍କ ବୋଲି କହିଲେ ମଧ୍ୟ ନୁହେଁ। ପ୍ରକୃତ ବ୍ୟାଙ୍କ ଫୋନ୍ କିମ୍ବା ମେସେଜ୍‌ରେ କେବେ ଏସବୁ ମାଗେ ନାହିଁ। କେହି ମାଗିଲେ ଫୋନ୍ କାଟି ଦିଅନ୍ତୁ।',
+    hi: 'OTP, UPI PIN, पासवर्ड या CVV किसी को न बताएँ, बैंक वाले को भी नहीं। असली बैंक कभी फ़ोन या मैसेज पर ये नहीं माँगता। कोई माँगे तो फ़ोन काट दें।',
+    bn: 'OTP, UPI PIN, পাসওয়ার্ড বা CVV কাউকে বলবেন না, ব্যাঙ্কের লোক বললেও না। আসল ব্যাঙ্ক ফোনে বা মেসেজে কখনও এগুলো চায় না। কেউ চাইলে ফোন কেটে দিন।',
+    te: 'OTP, UPI PIN, పాస్‌వర్డ్ లేదా CVV ఎవరికీ చెప్పకండి, బ్యాంక్ వారమని చెప్పినా సరే. నిజమైన బ్యాంక్ ఫోన్‌లో లేదా మెసేజ్‌లో ఇవి ఎప్పుడూ అడగదు. ఎవరైనా అడిగితే ఫోన్ పెట్టేయండి.',
+  },
+  report: {
+    or: 'ଠକେଇ ହୋଇଥିଲେ କିମ୍ବା ସନ୍ଦେହ ହେଲେ ତୁରନ୍ତ ଆପଣଙ୍କ ବ୍ୟାଙ୍କକୁ ଜଣାନ୍ତୁ। ତା’ପରେ 1930 ରେ ଫୋନ୍ କରନ୍ତୁ କିମ୍ବା cybercrime.gov.in ରେ ଅଭିଯୋଗ କରନ୍ତୁ। ଶୀଘ୍ର ଜଣାଇଲେ ଟଙ୍କା ଅଟକିବାର ସମ୍ଭାବନା ବଢ଼େ।',
+    hi: 'ठगी हुई हो या शक हो तो तुरंत अपने बैंक को बताएँ। फिर 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें। जल्दी बताने से पैसे रुकने की संभावना बढ़ती है।',
+    bn: 'প্রতারণা হলে বা সন্দেহ হলে সঙ্গে সঙ্গে আপনার ব্যাঙ্ককে জানান। তারপর 1930 নম্বরে ফোন করুন বা cybercrime.gov.in-এ অভিযোগ করুন। তাড়াতাড়ি জানালে টাকা আটকানোর সম্ভাবনা বাড়ে।',
+    te: 'మోసం జరిగినా లేదా అనుమానం ఉన్నా వెంటనే మీ బ్యాంక్‌కు తెలియజేయండి. తర్వాత 1930కి కాల్ చేయండి లేదా cybercrime.gov.in లో ఫిర్యాదు చేయండి. త్వరగా చెబితే డబ్బు ఆపే అవకాశం పెరుగుతుంది.',
+  },
+  upi: {
+    or: 'UPI ଦ୍ୱାରା ମୋବାଇଲରୁ ସିଧାସଳଖ ବ୍ୟାଙ୍କ ଖାତାରୁ ଟଙ୍କା ପଠାଇ ଓ ପାଇ ପାରିବେ। ଟଙ୍କା ପଠାଇବା ସମୟରେ ହିଁ PIN ଦିଆଯାଏ। ଟଙ୍କା ପାଇବା ପାଇଁ କେବେ PIN ଦେବାକୁ ପଡ଼େ ନାହିଁ। କେହି ‘ଟଙ୍କା ପାଇବା’ ପାଇଁ PIN ମାଗିଲେ ତାହା ଠକେଇ।',
+    hi: 'UPI से आप मोबाइल से सीधे बैंक खाते से पैसे भेज या पा सकते हैं। पैसे भेजने के लिए ही PIN डालना होता है। पैसे पाने के लिए कभी PIN नहीं डालना पड़ता। अगर कोई ‘पैसे पाने’ के लिए PIN माँगे, तो वह ठगी है।',
+    bn: 'UPI দিয়ে মোবাইল থেকে সরাসরি ব্যাঙ্ক অ্যাকাউন্ট থেকে টাকা পাঠানো ও পাওয়া যায়। শুধু টাকা পাঠানোর সময় PIN দিতে হয়। টাকা পেতে কখনও PIN দিতে হয় না। কেউ ‘টাকা পাওয়ার’ জন্য PIN চাইলে সেটা প্রতারণা।',
+    te: 'UPI ద్వారా మొబైల్ నుండి నేరుగా బ్యాంక్ ఖాతా నుండి డబ్బు పంపవచ్చు, పొందవచ్చు. డబ్బు పంపేటప్పుడు మాత్రమే PIN ఇవ్వాలి. డబ్బు పొందడానికి ఎప్పుడూ PIN ఇవ్వనవసరం లేదు. ‘డబ్బు వస్తుంది’ అని PIN అడిగితే అది మోసం.',
+  },
+};
+
+const FALLBACK = {
+  or: 'ଡେମୋ ମୋଡ୍‌ରେ ମୁଁ କେବଳ KYC ମେସେଜ୍, OTP/PIN, UPI ଏବଂ ଅଭିଯୋଗ ବିଷୟରେ ନମୁନା ଉତ୍ତର ଦେଇପାରିବି। ପୂର୍ଣ୍ଣ ଉତ୍ତର ପାଇଁ ବ୍ୟାକଏଣ୍ଡ ଯୋଗ କରିବାକୁ ପଡ଼ିବ।',
+  hi: 'डेमो मोड में मैं सिर्फ़ KYC मैसेज, OTP/PIN, UPI और शिकायत के बारे में नमूना जवाब दे सकता हूँ। पूरे जवाब के लिए बैकएंड जोड़ना होगा।',
+  bn: 'ডেমো মোডে আমি শুধু KYC মেসেজ, OTP/PIN, UPI ও অভিযোগ নিয়ে নমুনা উত্তর দিতে পারি। পূর্ণ উত্তরের জন্য ব্যাকএন্ড যুক্ত করতে হবে।',
+  te: 'డెమో మోడ్‌లో నేను KYC మెసేజ్, OTP/PIN, UPI, ఫిర్యాదు గురించి మాత్రమే నమూనా సమాధానాలు ఇవ్వగలను. పూర్తి సమాధానాలకు బ్యాకెండ్ కలపాలి.',
+};
+
+// Tap-to-ask example questions (one per topic, in each language).
+const QUESTIONS = [
+  { topic: 'kyc', text: {
+    or: 'ମୋତେ ଗୋଟିଏ ବ୍ୟାଙ୍କ ମେସେଜ୍ ଆସିଛି। ମୋ KYC update ନକଲେ account ବନ୍ଦ ହୋଇଯିବ ବୋଲି କହୁଛି। ମୁଁ କଣ କରିବି?',
+    hi: 'मुझे बैंक का मैसेज आया है कि KYC अपडेट नहीं किया तो अकाउंट बंद हो जाएगा। मैं क्या करूँ?',
+    bn: 'আমার ব্যাঙ্কের মেসেজ এসেছে যে KYC আপডেট না করলে অ্যাকাউন্ট বন্ধ হয়ে যাবে। আমি কী করব?',
+    te: 'KYC అప్‌డేట్ చేయకపోతే ఖాతా మూసివేస్తామని బ్యాంక్ మెసేజ్ వచ్చింది. నేను ఏమి చేయాలి?',
+  }, short: { or: 'KYC ମେସେଜ୍', hi: 'KYC मैसेज', bn: 'KYC মেসেজ', te: 'KYC మెసేజ్' } },
+  { topic: 'otp', text: {
+    or: 'OTP କାହାକୁ କହିହେବ କି?', hi: 'OTP किसी को बता सकते हैं?', bn: 'OTP কাউকে বলা যায়?', te: 'OTP ఎవరికైనా చెప్పవచ్చా?',
+  }, short: { or: 'OTP', hi: 'OTP', bn: 'OTP', te: 'OTP' } },
+  { topic: 'upi', text: {
+    or: 'UPI କ’ଣ?', hi: 'UPI क्या है?', bn: 'UPI কী?', te: 'UPI అంటే ఏమిటి?',
+  }, short: { or: 'UPI', hi: 'UPI', bn: 'UPI', te: 'UPI' } },
+  { topic: 'report', text: {
+    or: 'ଠକେଇ ହେଲେ ଅଭିଯୋଗ କେଉଁଠି କରିବେ?', hi: 'ठगी हो जाए तो शिकायत कहाँ करें?', bn: 'প্রতারণা হলে কোথায় অভিযোগ করব?', te: 'మోసం జరిగితే ఎక్కడ ఫిర్యాదు చేయాలి?',
+  }, short: { or: 'ଅଭିଯୋଗ', hi: 'शिकायत', bn: 'অভিযোগ', te: 'ఫిర్యాదు' } },
+];
+
+// Sample suspicious messages for the checker. Labels are short Latin words people already see in SMS.
+const SAMPLES = [
+  { label: 'KYC', text: 'Dear customer, your SBI account will be blocked today. Update KYC immediately: http://sbi-kyc-update.xyz/login and share OTP.' },
+  { label: 'Lottery', text: 'Congratulations! You won Rs 25,00,000 lottery. Click bit.ly/claim to receive prize.' },
+  { label: 'UPI', text: 'Collect request of Rs 2000 from Ramesh Stores. Accept the request to receive money.' },
+  { label: 'Code', text: '482913 is your login code for ABC Bank. Never share it with anyone.' },
+];
+
+// Topic order matters: KYC first because it is the flagship scenario.
+const TOPIC_PATTERNS = [
+  ['kyc', /kyc|केवाईसी|কেওয়াইসি|কে ওয়াই সি|కేవైసీ|କେୱାଇସି/i],
+  ['report', /1930|report|complain|cybercrime|शिकायत|रिपोर्ट|অভিযোগ|রিপোর্ট|ଅଭିଯୋଗ|ରିପୋର୍ଟ|ఫిర్యాదు|రిపోర్ట్|ठगी|धोखाधड़ी|প্রতারণা|ଠକେଇ|మోసం/i],
+  ['otp', /otp|ओटीपी|ওটিপি|ଓଟିପି|ఓటీపీ|(?:^|[^a-z])pin(?:[^a-z]|$)|पिन|পিন|ପିନ୍|పిన్|password|पासवर्ड|পাসওয়ার্ড|ପାସୱାର୍ଡ|పాస్‌వర్డ్|cvv/i],
+  ['upi', /upi|यूपीआई|ইউপিআই|ୟୁପିଆଇ|యూపీఐ/i],
+];
+
+function detectTopic(text) {
+  const s = String(text || '').normalize('NFKC');
+  for (const [topic, re] of TOPIC_PATTERNS) {
+    if (re.test(s)) return topic;
+  }
+  return null;
+}
+
+function demoAnswer(text, lang) {
+  const topic = detectTopic(text);
+  if (topic) return { text: ANSWERS[topic][lang] || ANSWERS[topic].hi, topic, source: 'demo' };
+  return { text: FALLBACK[lang] || FALLBACK.hi, topic: null, source: 'demo' };
+}
+
+// ---- learn.js ----
+// Financial-awareness content: scam types, banking words, safety rules, steps after a scam, practice messages.
+// Written by an AI model from commonly published Indian public-awareness guidance.
+// NEEDS review by native speakers and by a financial-literacy / cyber-safety expert before any pilot.
+
+// Pick a language, falling back to Hindi.
+function loc(obj, lang) { return obj[lang] || obj.hi; }
+
+// Which analyzer warning sign points to which scam type (for the "learn more" button).
+const CODE_TO_SCAM = {
+  kyc: 'kyc', otp: 'vishing', payment: 'collect', qr: 'collect', prize: 'lottery',
+  authority: 'arrest', bill: 'bill', loanjob: 'loan', invest: 'invest', support: 'support', app: 'support',
+};
+
+const SCAMS = [
+  { id: 'kyc',
+    title: { or: 'ନକଲି KYC ମେସେଜ୍', hi: 'नकली KYC मैसेज', bn: 'নকল KYC মেসেজ', te: 'నకిలీ KYC మెసేజ్' },
+    story: {
+      or: 'ମେସେଜ୍ କହେ KYC update ନକଲେ ଖାତା ବନ୍ଦ ହୋଇଯିବ ଏବଂ ଗୋଟିଏ ଲିଙ୍କ୍ ଦିଏ। ସେହି ଲିଙ୍କ୍ ନକଲି ୱେବସାଇଟ୍‌କୁ ନେଇ ଆପଣଙ୍କ ତଥ୍ୟ ଚୋରି କରେ।',
+      hi: 'मैसेज कहता है कि KYC अपडेट नहीं किया तो खाता बंद हो जाएगा, और एक लिंक देता है। लिंक नकली वेबसाइट पर जाता है और आपकी जानकारी चुरा लेता है।',
+      bn: 'মেসেজে বলা হয় KYC আপডেট না করলে অ্যাকাউন্ট বন্ধ হয়ে যাবে, সঙ্গে একটি লিংক থাকে। লিংকটি নকল ওয়েবসাইটে নিয়ে গিয়ে আপনার তথ্য চুরি করে।',
+      te: 'KYC అప్‌డేట్ చేయకపోతే ఖాతా మూసివేస్తామని మెసేజ్ చెబుతుంది, ఒక లింక్ ఇస్తుంది. ఆ లింక్ నకిలీ వెబ్‌సైట్‌కు తీసుకెళ్లి మీ వివరాలను దొంగిలిస్తుంది.' },
+    todo: {
+      or: 'ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ ନାହିଁ। ବ୍ୟାଙ୍କର official app ରେ କିମ୍ବା ଶାଖାରେ KYC ସ୍ଥିତି ପଚାରନ୍ତୁ।',
+      hi: 'लिंक न खोलें। बैंक के आधिकारिक ऐप में जाकर या शाखा में KYC की स्थिति पूछें।',
+      bn: 'লিংক খুলবেন না। ব্যাঙ্কের official app-এ বা শাখায় গিয়ে KYC-র অবস্থা জানুন।',
+      te: 'లింక్ తెరవకండి. బ్యాంక్ official app లో లేదా శాఖలో KYC స్థితి అడగండి.' } },
+
+  { id: 'vishing',
+    title: { or: 'ନକଲି ବ୍ୟାଙ୍କ୍ ଫୋନ୍', hi: 'नकली बैंक कॉल', bn: 'নকল ব্যাঙ্ক কল', te: 'నకిలీ బ్యాంక్ కాల్' },
+    story: {
+      or: 'କେହି ନିଜକୁ ବ୍ୟାଙ୍କ ଅଧିକାରୀ କହି କାର୍ଡ କିମ୍ବା ଖାତାରେ ସମସ୍ୟା ଅଛି ବୋଲି କହି OTP, PIN କିମ୍ବା CVV ମାଗେ। ସେ ଆପଣଙ୍କ ଭୟର ସୁଯୋଗ ନିଏ।',
+      hi: 'कोई खुद को बैंक अधिकारी बताकर कार्ड या खाते की समस्या कहता है और OTP, PIN या CVV माँगता है। वह आपकी घबराहट का फ़ायदा उठाता है।',
+      bn: 'কেউ নিজেকে ব্যাঙ্ক অফিসার বলে কার্ড বা অ্যাকাউন্টে সমস্যার কথা জানিয়ে OTP, PIN বা CVV চায়। সে আপনার ভয়ের সুযোগ নেয়।',
+      te: 'ఎవరో బ్యాంక్ అధికారినని చెప్పి కార్డ్ లేదా ఖాతాలో సమస్య ఉందని OTP, PIN లేదా CVV అడుగుతారు. మీ భయాన్ని వాడుకుంటారు.' },
+    todo: {
+      or: 'ଫୋନ୍ କାଟି ଦିଅନ୍ତୁ। ବ୍ୟାଙ୍କ କେବେ OTP, PIN କିମ୍ବା CVV ମାଗେ ନାହିଁ। କାର୍ଡରେ ଛପା ନମ୍ବରରେ ନିଜେ ଫୋନ୍ କରନ୍ତୁ।',
+      hi: 'फ़ोन काट दें। बैंक कभी OTP, PIN या CVV नहीं माँगता। कार्ड पर छपे नंबर पर खुद कॉल करें।',
+      bn: 'ফোন কেটে দিন। ব্যাঙ্ক কখনও OTP, PIN বা CVV চায় না। কার্ডে ছাপা নম্বরে নিজে ফোন করুন।',
+      te: 'ఫోన్ పెట్టేయండి. బ్యాంక్ ఎప్పుడూ OTP, PIN లేదా CVV అడగదు. కార్డ్‌పై ఉన్న నంబర్‌కు మీరే కాల్ చేయండి.' } },
+
+  { id: 'collect',
+    title: { or: 'UPI ‘ଟଙ୍କା ପାଇବା’ ଠକେଇ', hi: 'UPI ‘पैसे पाने’ की ठगी', bn: 'UPI ‘টাকা পাওয়ার’ প্রতারণা', te: 'UPI ‘డబ్బు వస్తుంది’ మోసం' },
+    story: {
+      or: 'କେହି ଟଙ୍କା ପଠାଉଛି ବୋଲି କହି QR କୋଡ୍ ସ୍କାନ୍ କରିବାକୁ କିମ୍ବା ଅନୁରୋଧ ‘ଗ୍ରହଣ’ କରିବାକୁ କୁହେ। ବାସ୍ତବରେ ଆପଣଙ୍କ ଖାତାରୁ ଟଙ୍କା କଟିଯାଏ।',
+      hi: 'कोई कहता है कि आपको पैसे भेज रहा है और QR कोड स्कैन करने या अनुरोध ‘स्वीकार’ करने को कहता है। असल में आपके खाते से पैसे कट जाते हैं।',
+      bn: 'কেউ টাকা পাঠাচ্ছে বলে QR কোড স্ক্যান করতে বা অনুরোধ ‘গ্রহণ’ করতে বলে। আসলে আপনার অ্যাকাউন্ট থেকে টাকা কেটে নেওয়া হয়।',
+      te: 'ఎవరో డబ్బు పంపుతున్నామని చెప్పి QR కోడ్ స్కాన్ చేయమని లేదా అభ్యర్థనను ‘అంగీకరించమని’ చెబుతారు. నిజానికి మీ ఖాతా నుండి డబ్బు కట్ అవుతుంది.' },
+    todo: {
+      or: 'ଟଙ୍କା ପାଇବାକୁ PIN, QR ସ୍କାନ୍ କିମ୍ବା ‘ଗ୍ରହଣ’ ଦରକାର ନାହିଁ। ଅଜଣା ଅନୁରୋଧକୁ ଅସ୍ୱୀକାର କରନ୍ତୁ।',
+      hi: 'पैसे पाने के लिए PIN, QR स्कैन या ‘स्वीकार’ की ज़रूरत नहीं होती। अनजान अनुरोध को अस्वीकार करें।',
+      bn: 'টাকা পেতে PIN, QR স্ক্যান বা ‘গ্রহণ’ লাগে না। অচেনা অনুরোধ প্রত্যাখ্যান করুন।',
+      te: 'డబ్బు పొందడానికి PIN, QR స్కాన్ లేదా ‘అంగీకారం’ అవసరం లేదు. తెలియని అభ్యర్థనను తిరస్కరించండి.' } },
+
+  { id: 'lottery',
+    title: { or: 'ଲଟେରୀ ଓ ପୁରସ୍କାର ଠକେଇ', hi: 'लॉटरी और इनाम की ठगी', bn: 'লটারি ও পুরস্কারের প্রতারণা', te: 'లాటరీ, బహుమతి మోసం' },
+    story: {
+      or: 'ମେସେଜ୍ କହେ ଆପଣ ବଡ଼ ପୁରସ୍କାର ଜିତିଛନ୍ତି, କିନ୍ତୁ ପାଇବାକୁ ପ୍ରଥମେ ‘ଫି’ କିମ୍ବା ଟ୍ୟାକ୍ସ ପଠାଇବାକୁ ପଡ଼ିବ। ଟଙ୍କା ନେଇ ଠକ ଗାଏବ ହୋଇଯାଏ।',
+      hi: 'मैसेज कहता है कि आपने बड़ा इनाम जीता है, पर इनाम लेने के लिए पहले ‘फ़ीस’ या टैक्स भेजना होगा। फ़ीस लेकर ठग गायब हो जाते हैं।',
+      bn: 'মেসেজে বলা হয় আপনি বড় পুরস্কার জিতেছেন, কিন্তু পেতে আগে ‘ফি’ বা ট্যাক্স পাঠাতে হবে। টাকা নিয়ে প্রতারক উধাও হয়ে যায়।',
+      te: 'మీరు పెద్ద బహుమతి గెలిచారని, కానీ తీసుకోవడానికి ముందు ‘ఫీజు’ లేదా పన్ను పంపాలని మెసేజ్ చెబుతుంది. డబ్బు తీసుకుని మోసగాళ్లు మాయమవుతారు.' },
+    todo: {
+      or: 'ଯେଉଁ ଲଟେରୀ ଆପଣ କିଣିନାହାନ୍ତି ତାହାରେ ପୁରସ୍କାର ମିଳେ ନାହିଁ। କାହାକୁ ଟଙ୍କା ପଠାନ୍ତୁ ନାହିଁ।',
+      hi: 'जो लॉटरी आपने खरीदी ही नहीं, उसमें इनाम नहीं मिलता। किसी को पैसे न भेजें।',
+      bn: 'যে লটারি আপনি কেনেননি তাতে পুরস্কার মেলে না। কাউকে টাকা পাঠাবেন না।',
+      te: 'మీరు కొనని లాటరీలో బహుమతి రాదు. ఎవరికీ డబ్బు పంపకండి.' } },
+
+  { id: 'arrest',
+    title: { or: 'ପୁଲିସ୍ / CBI ନାମରେ ଧମକ', hi: 'पुलिस/CBI के नाम पर धमकी (डिजिटल अरेस्ट)', bn: 'পুলিশ/CBI-র নামে হুমকি (ডিজিটাল অ্যারেস্ট)', te: 'పోలీస్/CBI పేరుతో బెదిరింపు (డిజిటల్ అరెస్ట్)' },
+    story: {
+      or: 'କେହି ନିଜକୁ ପୁଲିସ୍, CBI କିମ୍ବା କଷ୍ଟମ୍ସ ଅଧିକାରୀ କହି ଆପଣଙ୍କ ନାମରେ ପାର୍ସେଲ୍ କିମ୍ବା ସିମ୍‌ରେ ଗଡ଼ବଡ଼ ଅଛି ବୋଲି କୁହେ। ଭିଡିଓ କଲ୍‌ରେ ‘ଡିଜିଟାଲ୍ ଆରେଷ୍ଟ’ କରି ଟଙ୍କା ମାଗେ।',
+      hi: 'कोई खुद को पुलिस, CBI या कस्टम अधिकारी बताकर कहता है कि आपके नाम के पार्सल या सिम में गड़बड़ी है। वह वीडियो कॉल पर ‘डिजिटल अरेस्ट’ करके पैसे माँगता है।',
+      bn: 'কেউ নিজেকে পুলিশ, CBI বা কাস্টমস অফিসার বলে আপনার নামে পার্সেল বা সিমে গোলমালের কথা বলে। ভিডিও কলে ‘ডিজিটাল অ্যারেস্ট’ করে টাকা চায়।',
+      te: 'ఎవరో పోలీస్, CBI లేదా కస్టమ్స్ అధికారినని చెప్పి మీ పేరుతో పార్సిల్ లేదా సిమ్‌లో సమస్య ఉందంటారు. వీడియో కాల్‌లో ‘డిజిటల్ అరెస్ట్’ చేసి డబ్బు అడుగుతారు.' },
+    todo: {
+      or: '‘ଡିଜିଟାଲ୍ ଆରେଷ୍ଟ’ ବୋଲି କିଛି ନାହିଁ। ଫୋନ୍ କାଟନ୍ତୁ, ଟଙ୍କା ଦିଅନ୍ତୁ ନାହିଁ ଏବଂ 1930 କୁ ଜଣାନ୍ତୁ।',
+      hi: '‘डिजिटल अरेस्ट’ जैसी कोई चीज़ नहीं होती। फ़ोन काटें, पैसे न दें और 1930 पर बताएँ।',
+      bn: '‘ডিজিটাল অ্যারেস্ট’ বলে কিছু নেই। ফোন কেটে দিন, টাকা দেবেন না এবং 1930 নম্বরে জানান।',
+      te: '‘డిజిటల్ అరెస్ట్’ అనేది లేదు. ఫోన్ పెట్టేయండి, డబ్బు ఇవ్వకండి, 1930కి తెలియజేయండి.' } },
+
+  { id: 'loan',
+    title: { or: 'ଲୋନ୍ ଆପ୍ ଓ ନକଲି ଚାକିରି', hi: 'लोन ऐप और नकली नौकरी', bn: 'লোন অ্যাপ ও নকল চাকরি', te: 'లోన్ యాప్, నకిలీ ఉద్యోగం' },
+    story: {
+      or: 'ତୁରନ୍ତ ଲୋନ୍ କିମ୍ବା ଘରେ ବସି ରୋଜଗାରର ଲୋଭ ଦେଖାଏ। ପ୍ରଥମେ ‘ଫି’ କିମ୍ବା ଛୋଟ କାମ କରାଇ ଭରସା ଜିତେ, ତା’ପରେ ବଡ଼ ରାଶି ମାଗେ କିମ୍ବା ଫୋନ୍‌ର ତଥ୍ୟ ଚୋରି କରେ।',
+      hi: 'तुरंत लोन या घर बैठे कमाई का लालच दिया जाता है। पहले ‘फ़ीस’ या छोटा काम कराकर भरोसा जीतते हैं, फिर बड़ी रकम माँगते हैं या फ़ोन की जानकारी चुरा लेते हैं।',
+      bn: 'তাৎক্ষণিক লোন বা ঘরে বসে আয়ের লোভ দেখানো হয়। আগে ‘ফি’ বা ছোট কাজ করিয়ে বিশ্বাস জেতে, তারপর বড় অঙ্ক চায় বা ফোনের তথ্য চুরি করে।',
+      te: 'వెంటనే లోన్ లేదా ఇంట్లో కూర్చుని సంపాదన అని ఆశ చూపిస్తారు. ముందు ‘ఫీజు’ లేదా చిన్న పనితో నమ్మకం కలిగించి, తర్వాత పెద్ద మొత్తం అడుగుతారు లేదా ఫోన్ వివరాలు దొంగిలిస్తారు.' },
+    todo: {
+      or: 'କେବଳ ବ୍ୟାଙ୍କ କିମ୍ବା RBI ମାନ୍ୟତାପ୍ରାପ୍ତ ସଂସ୍ଥାରୁ ଲୋନ୍ ନିଅନ୍ତୁ। ଚାକିରି ପାଇଁ ଫି ଦିଅନ୍ତୁ ନାହିଁ, ଅଜଣା ଆପ୍ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ ନାହିଁ।',
+      hi: 'केवल बैंक या RBI से मान्य संस्था से लोन लें। नौकरी के लिए फ़ीस न दें और अनजान ऐप इंस्टॉल न करें।',
+      bn: 'শুধু ব্যাঙ্ক বা RBI-স্বীকৃত প্রতিষ্ঠান থেকে লোন নিন। চাকরির জন্য ফি দেবেন না, অচেনা অ্যাপ ইনস্টল করবেন না।',
+      te: 'బ్యాంక్ లేదా RBI గుర్తింపు ఉన్న సంస్థ నుండే లోన్ తీసుకోండి. ఉద్యోగానికి ఫీజు ఇవ్వకండి, తెలియని యాప్‌లు ఇన్‌స్టాల్ చేయకండి.' } },
+
+  { id: 'invest',
+    title: { or: 'ନିବେଶ ଓ କ୍ରିପ୍ଟୋ ଠକେଇ', hi: 'निवेश और क्रिप्टो की ठगी', bn: 'বিনিয়োগ ও ক্রিপ্টো প্রতারণা', te: 'పెట్టుబడి, క్రిప్టో మోసం' },
+    story: {
+      or: 'WhatsApp ବା Telegram ଗ୍ରୁପ୍‌ରେ ‘ନିଶ୍ଚିତ ଲାଭ’ କିମ୍ବା ଟଙ୍କା ଦୁଇଗୁଣ କରିବାର ପ୍ରତିଶ୍ରୁତି ଦିଏ। ପ୍ରଥମେ ଟିକେ ଲାଭ ଦେଖାଇ, ବଡ଼ ରାଶି ଲଗାଇ ଗାଏବ ହୋଇଯାଏ।',
+      hi: 'व्हाट्सऐप या टेलीग्राम ग्रुप में ‘पक्का मुनाफ़ा’ या पैसे दोगुने करने का वादा होता है। शुरू में थोड़ा लाभ दिखाते हैं, फिर बड़ी रकम लगवाकर ग़ायब हो जाते हैं।',
+      bn: 'WhatsApp বা Telegram গ্রুপে ‘নিশ্চিত লাভ’ বা টাকা দ্বিগুণের প্রতিশ্রুতি দেওয়া হয়। শুরুতে সামান্য লাভ দেখিয়ে বড় অঙ্ক বিনিয়োগ করিয়ে উধাও হয়ে যায়।',
+      te: 'WhatsApp లేదా Telegram గ్రూపుల్లో ‘ఖచ్చితమైన లాభం’ లేదా డబ్బు రెట్టింపు అని చెబుతారు. మొదట కొంచెం లాభం చూపించి, పెద్ద మొత్తం పెట్టించి మాయమవుతారు.' },
+    todo: {
+      or: 'କୌଣସି ନିବେଶ ନିଶ୍ଚିତ ଲାଭ ଦିଏ ନାହିଁ। କେବଳ SEBI କିମ୍ବା RBI ଠାରେ ପଞ୍ଜୀକୃତ ସଂସ୍ଥାରେ ନିବେଶ କରନ୍ତୁ।',
+      hi: 'कोई भी निवेश पक्का मुनाफ़ा नहीं देता। केवल SEBI या RBI से पंजीकृत संस्थाओं में ही निवेश करें।',
+      bn: 'কোনো বিনিয়োগই নিশ্চিত লাভ দেয় না। শুধু SEBI বা RBI-তে নিবন্ধিত প্রতিষ্ঠানে বিনিয়োগ করুন।',
+      te: 'ఏ పెట్టుబడీ ఖచ్చితమైన లాభం ఇవ్వదు. SEBI లేదా RBI లో నమోదైన సంస్థల్లోనే పెట్టుబడి పెట్టండి.' } },
+
+  { id: 'bill',
+    title: { or: 'ବିଜୁଳି ବିଲ୍ କଟିବା ମେସେଜ୍', hi: 'बिजली कटने का मैसेज', bn: 'বিদ্যুৎ কাটার মেসেজ', te: 'కరెంట్ కట్ మెసేజ్' },
+    story: {
+      or: 'ମେସେଜ୍ କହେ ବିଲ୍ ବାକି ଅଛି ଓ ଆଜି ରାତିରେ ବିଜୁଳି କଟିଯିବ। ଗୋଟିଏ ନମ୍ବରକୁ ଫୋନ୍ କରିବାକୁ କିମ୍ବା ଆପ୍ ଇନଷ୍ଟଲ୍ କରିବାକୁ କୁହେ, ଯାହା ଆପଣଙ୍କ ଫୋନ୍ ଓ ଖାତାକୁ ବିପଦରେ ପକାଏ।',
+      hi: 'मैसेज कहता है कि बिल बाकी है और आज रात बिजली कट जाएगी। एक नंबर पर कॉल करने या ऐप डालने को कहता है, जिससे आपका फ़ोन और खाता ख़तरे में पड़ता है।',
+      bn: 'মেসেজে বলা হয় বিল বাকি আছে এবং আজ রাতে বিদ্যুৎ কেটে দেওয়া হবে। একটি নম্বরে ফোন করতে বা অ্যাপ ইনস্টল করতে বলে, যা আপনার ফোন ও অ্যাকাউন্ট ঝুঁকিতে ফেলে।',
+      te: 'బిల్లు బాకీ ఉందని, ఈ రాత్రి కరెంట్ కట్ చేస్తామని మెసేజ్ చెబుతుంది. ఒక నంబర్‌కు కాల్ చేయమని లేదా యాప్ ఇన్‌స్టాల్ చేయమని అడుగుతుంది, దీనివల్ల మీ ఫోన్, ఖాతా ప్రమాదంలో పడతాయి.' },
+    todo: {
+      or: 'ମେସେଜ୍‌ର ନମ୍ବରକୁ ଫୋନ୍ କରନ୍ତୁ ନାହିଁ। ବିଜୁଳି ବିଭାଗର official app କିମ୍ବା ବିଲ୍‌ରେ ଛପା ନମ୍ବରରୁ ଯାଞ୍ଚ କରନ୍ତୁ।',
+      hi: 'मैसेज के नंबर पर कॉल न करें। बिजली कंपनी के आधिकारिक ऐप या बिल पर छपे नंबर से जाँचें।',
+      bn: 'মেসেজের নম্বরে ফোন করবেন না। বিদ্যুৎ সংস্থার official app বা বিলে ছাপা নম্বর থেকে যাচাই করুন।',
+      te: 'మెసేజ్‌లోని నంబర్‌కు కాల్ చేయకండి. విద్యుత్ సంస్థ official app లేదా బిల్లుపై ఉన్న నంబర్ ద్వారా సరిచూసుకోండి.' } },
+
+  { id: 'support',
+    title: { or: 'ନକଲି କଷ୍ଟମର୍ କେୟାର୍', hi: 'नकली कस्टमर केयर', bn: 'নকল কাস্টমার কেয়ার', te: 'నకిలీ కస్టమర్ కేర్' },
+    story: {
+      or: 'ଇଣ୍ଟରନେଟ୍‌ରୁ ଖୋଜିଥିବା କଷ୍ଟମର୍ କେୟାର୍ ନମ୍ବର ପ୍ରାୟତଃ ଠକମାନଙ୍କର ହୋଇଥାଏ। ସେମାନେ AnyDesk ଭଳି ଆପ୍ ଇନଷ୍ଟଲ୍ କରାଇ ଆପଣଙ୍କ ସ୍କ୍ରିନ୍ ଦେଖି ଖାତାରୁ ଟଙ୍କା କାଢ଼ିନିଅନ୍ତି।',
+      hi: 'इंटरनेट पर खोजे गए कस्टमर केयर नंबर अक्सर ठगों के होते हैं। वे AnyDesk जैसा ऐप डलवाकर आपकी स्क्रीन देखते हैं और आपके खाते से पैसे निकाल लेते हैं।',
+      bn: 'ইন্টারনেটে খোঁজা কাস্টমার কেয়ার নম্বর অনেক সময় প্রতারকদের হয়। তারা AnyDesk-এর মতো অ্যাপ ইনস্টল করিয়ে আপনার স্ক্রিন দেখে অ্যাকাউন্ট থেকে টাকা তুলে নেয়।',
+      te: 'ఇంటర్నెట్‌లో వెతికిన కస్టమర్ కేర్ నంబర్లు తరచుగా మోసగాళ్లవే. వారు AnyDesk వంటి యాప్ ఇన్‌స్టాల్ చేయించి మీ స్క్రీన్ చూసి ఖాతా నుండి డబ్బు తీసేస్తారు.' },
+    todo: {
+      or: 'କଷ୍ଟମର୍ କେୟାର୍ ନମ୍ବର ବ୍ୟାଙ୍କର official website, କାର୍ଡ କିମ୍ବା ପାସବୁକ୍‌ରୁ ହିଁ ନିଅନ୍ତୁ। ସ୍କ୍ରିନ୍ ଶେୟାର୍ ଆପ୍ କେବେ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ ନାହିଁ।',
+      hi: 'कस्टमर केयर नंबर बैंक की आधिकारिक वेबसाइट, कार्ड या पासबुक से ही लें। स्क्रीन शेयर वाला ऐप कभी न डालें।',
+      bn: 'কাস্টমার কেয়ার নম্বর শুধু ব্যাঙ্কের official website, কার্ড বা পাসবই থেকে নিন। স্ক্রিন শেয়ারের অ্যাপ কখনও ইনস্টল করবেন না।',
+      te: 'కస్టమర్ కేర్ నంబర్ బ్యాంక్ official website, కార్డ్ లేదా పాస్‌బుక్ నుండే తీసుకోండి. స్క్రీన్ షేర్ యాప్‌లు ఎప్పుడూ ఇన్‌స్టాల్ చేయకండి.' } },
+
+  { id: 'mistake',
+    title: { or: '‘ଭୁଲରେ ଟଙ୍କା ପଠାଇଲି’ ଠକେଇ', hi: '‘गलती से पैसे भेज दिए’ की ठगी', bn: '‘ভুল করে টাকা পাঠিয়েছি’ প্রতারণা', te: '‘పొరపాటున డబ్బు పంపాను’ మోసం' },
+    story: {
+      or: 'କେହି ଆପଣଙ୍କୁ ଟଙ୍କା ପଠାଇ ଫୋନ୍ କରି କୁହେ ଭୁଲ ହୋଇଯାଇଛି, ଫେରାଇ ଦିଅନ୍ତୁ। କିମ୍ବା ରିଫଣ୍ଡ ନାମରେ ଲିଙ୍କ୍ ପଠାଏ। ଫେରାଇଲେ ଆପଣଙ୍କ ପ୍ରକୃତ ଟଙ୍କା ଚାଲିଯାଇପାରେ।',
+      hi: 'कोई आपको पैसे भेजकर फ़ोन करता है कि गलती हो गई, वापस भेज दें। या रिफ़ंड के नाम पर लिंक भेजता है। वापस भेजने पर आपके असली पैसे जा सकते हैं।',
+      bn: 'কেউ টাকা পাঠিয়ে ফোন করে বলে ভুল হয়ে গেছে, ফেরত দিন। অথবা রিফান্ডের নামে লিংক পাঠায়। ফেরত দিলে আপনার আসল টাকা চলে যেতে পারে।',
+      te: 'ఎవరో డబ్బు పంపి పొరపాటున పంపాను, తిరిగి ఇవ్వండి అని ఫోన్ చేస్తారు. లేదా రీఫండ్ పేరుతో లింక్ పంపుతారు. తిరిగి పంపితే మీ అసలు డబ్బు పోవచ్చు.' },
+    todo: {
+      or: 'ପ୍ରଥମେ ନିଜ ବ୍ୟାଙ୍କକୁ ପଚାରନ୍ତୁ। ନିଜେ କିଛି ଫେରାନ୍ତୁ ନାହିଁ। ବ୍ୟାଙ୍କ ମାଧ୍ୟମରେ ହିଁ ସମାଧାନ କରନ୍ତୁ।',
+      hi: 'पहले अपने बैंक से पूछें। खुद कुछ न लौटाएँ। बैंक के ज़रिए ही मामला सुलझाएँ।',
+      bn: 'আগে নিজের ব্যাঙ্ককে জিজ্ঞাসা করুন। নিজে কিছু ফেরত দেবেন না। ব্যাঙ্কের মাধ্যমেই বিষয়টি মেটান।',
+      te: 'ముందు మీ బ్యాంక్‌ను అడగండి. మీరే ఏదీ తిరిగి పంపకండి. బ్యాంక్ ద్వారానే పరిష్కరించుకోండి.' } },
+];
+
+const TERMS = [
+  { term: 'UPI', mean: {
+    or: 'ମୋବାଇଲରୁ ସିଧାସଳଖ ବ୍ୟାଙ୍କ ଖାତାରୁ ଟଙ୍କା ପଠାଇବା ଓ ପାଇବାର ସେବା।',
+    hi: 'मोबाइल से सीधे बैंक खाते से पैसे भेजने और पाने की सेवा।',
+    bn: 'মোবাইল থেকে সরাসরি ব্যাঙ্ক অ্যাকাউন্টে টাকা পাঠানো ও পাওয়ার পরিষেবা।',
+    te: 'మొబైల్ ద్వారా నేరుగా బ్యాంక్ ఖాతా నుండి డబ్బు పంపడం, పొందడం.' } },
+  { term: 'KYC', mean: {
+    or: 'ବ୍ୟାଙ୍କ ଦ୍ୱାରା ଆପଣଙ୍କ ପରିଚୟ ଓ ଠିକଣାର ଯାଞ୍ଚ। ଏହା ଶାଖା କିମ୍ବା ବ୍ୟାଙ୍କ ଆପ୍‌ରେ ହୁଏ, ମେସେଜ୍‌ର ଲିଙ୍କ୍‌ରେ ନୁହେଁ।',
+    hi: 'बैंक द्वारा आपकी पहचान और पते की पुष्टि। यह शाखा या बैंक के ऐप में होती है, मैसेज के लिंक से नहीं।',
+    bn: 'ব্যাঙ্ক দ্বারা আপনার পরিচয় ও ঠিকানার যাচাই। এটি শাখা বা ব্যাঙ্কের অ্যাপে হয়, মেসেজের লিংকে নয়।',
+    te: 'బ్యాంక్ మీ గుర్తింపు, చిరునామాను ధృవీకరించడం. ఇది శాఖలో లేదా బ్యాంక్ యాప్‌లో జరుగుతుంది, మెసేజ్ లింక్‌లో కాదు.' } },
+  { term: 'OTP', mean: {
+    or: 'ଥରେ ବ୍ୟବହାର ହେଉଥିବା ଗୋପନ କୋଡ୍। ଏହାକୁ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ, ବ୍ୟାଙ୍କ ଲୋକଙ୍କୁ ମଧ୍ୟ ନୁହେଁ।',
+    hi: 'एक बार इस्तेमाल होने वाला गुप्त कोड। इसे किसी को न बताएँ, बैंक वाले को भी नहीं।',
+    bn: 'একবার ব্যবহারযোগ্য গোপন কোড। এটি কাউকে বলবেন না, ব্যাঙ্কের লোককেও না।',
+    te: 'ఒక్కసారి వాడే రహస్య కోడ్. దీన్ని ఎవరికీ చెప్పకండి, బ్యాంక్ వారికి కూడా కాదు.' } },
+  { term: 'UPI PIN', mean: {
+    or: 'ଟଙ୍କା ପଠାଇବା ବେଳେ ଦିଆଯାଉଥିବା ଆପଣଙ୍କ ଗୋପନ ନମ୍ବର। ଟଙ୍କା ପାଇବାକୁ ଏହାର ଦରକାର ନାହିଁ।',
+    hi: 'पैसे भेजते समय डाला जाने वाला आपका गुप्त नंबर। पैसे पाने के लिए इसकी ज़रूरत नहीं होती।',
+    bn: 'টাকা পাঠানোর সময় দেওয়া আপনার গোপন নম্বর। টাকা পেতে এটি লাগে না।',
+    te: 'డబ్బు పంపేటప్పుడు ఇచ్చే మీ రహస్య నంబర్. డబ్బు పొందడానికి ఇది అవసరం లేదు.' } },
+  { term: 'Collect request', mean: {
+    or: 'କାହାର ଆପଣଙ୍କଠାରୁ ଟଙ୍କା ମାଗିବାର ଅନୁରୋଧ। ‘ଗ୍ରହଣ’ କରି PIN ଦେଲେ ଆପଣଙ୍କ ଟଙ୍କା କଟିଯାଏ।',
+    hi: 'किसी का आपसे पैसे माँगने का अनुरोध। ‘स्वीकार’ और PIN डालते ही आपके पैसे कट जाते हैं।',
+    bn: 'কারও আপনার কাছে টাকা চাওয়ার অনুরোধ। ‘গ্রহণ’ করে PIN দিলেই আপনার টাকা কেটে যায়।',
+    te: 'ఎవరైనా మీ నుండి డబ్బు అడిగే అభ్యర్థన. ‘అంగీకరించి’ PIN ఇస్తే మీ డబ్బు కట్ అవుతుంది.' } },
+  { term: 'QR code', mean: {
+    or: 'ଚାରିକୋଣିଆ କୋଡ୍ ଯାହାକୁ ସ୍କାନ୍ କରି ଟଙ୍କା ଦିଆଯାଏ। ସ୍କାନ୍ କଲେ ଟଙ୍କା ଯାଏ, ଆସେ ନାହିଁ।',
+    hi: 'चौकोर कोड जिसे स्कैन करके भुगतान किया जाता है। स्कैन करने पर पैसे भेजे जाते हैं, मिलते नहीं।',
+    bn: 'চৌকো কোড, স্ক্যান করে টাকা দেওয়া হয়। স্ক্যান করলে টাকা যায়, আসে না।',
+    te: 'చతురస్రాకార కోడ్, స్కాన్ చేసి డబ్బు చెల్లిస్తారు. స్కాన్ చేస్తే డబ్బు వెళ్తుంది, రాదు.' } },
+  { term: 'IFSC', mean: {
+    or: 'ବ୍ୟାଙ୍କ ଶାଖାର ପରିଚୟ କୋଡ୍, ଟଙ୍କା ପଠାଇବାରେ ଲାଗେ। ଏହା ଗୋପନ ନୁହେଁ।',
+    hi: 'बैंक शाखा की पहचान का कोड, जो पैसे भेजने में लगता है। यह गुप्त नहीं है।',
+    bn: 'ব্যাঙ্ক শাখার পরিচয় কোড, টাকা পাঠাতে লাগে। এটি গোপন নয়।',
+    te: 'బ్యాంక్ శాఖ గుర్తింపు కోడ్, డబ్బు పంపడానికి అవసరం. ఇది రహస్యం కాదు.' } },
+  { term: 'CVV', mean: {
+    or: 'କାର୍ଡ ପଛପଟର ୩ ଅଙ୍କ। କେବଳ ଆପଣ ଜାଣିବା ଉଚିତ। କାହାକୁ କୁହନ୍ତୁ ନାହିଁ।',
+    hi: 'कार्ड के पीछे के 3 अंक। ये केवल आपको पता होने चाहिए। किसी को न बताएँ।',
+    bn: 'কার্ডের পিছনের ৩ সংখ্যা। শুধু আপনারই জানা উচিত। কাউকে বলবেন না।',
+    te: 'కార్డ్ వెనుక 3 అంకెలు. ఇవి మీకు మాత్రమే తెలియాలి. ఎవరికీ చెప్పకండి.' } },
+  { term: 'Phishing', mean: {
+    or: 'ନକଲି ମେସେଜ୍, ଫୋନ୍ କିମ୍ବା ୱେବସାଇଟ୍ ଦ୍ୱାରା ଆପଣଙ୍କ ତଥ୍ୟ ଚୋରି କରିବାର ଚେଷ୍ଟା।',
+    hi: 'नकली मैसेज, कॉल या वेबसाइट से आपकी जानकारी चुराने की कोशिश।',
+    bn: 'নকল মেসেজ, কল বা ওয়েবসাইট দিয়ে আপনার তথ্য চুরির চেষ্টা।',
+    te: 'నకిలీ మెసేజ్, కాల్ లేదా వెబ్‌సైట్ ద్వారా మీ వివరాలు దొంగిలించే ప్రయత్నం.' } },
+  { term: 'Net banking', mean: {
+    or: 'ଇଣ୍ଟରନେଟ୍ ମାଧ୍ୟମରେ ବ୍ୟାଙ୍କ ଖାତା ବ୍ୟବହାର। କେବଳ ବ୍ୟାଙ୍କର ପ୍ରକୃତ ୱେବସାଇଟ୍ କିମ୍ବା ଆପ୍‌ରେ ଲଗଇନ୍ କରନ୍ତୁ।',
+    hi: 'इंटरनेट से बैंक खाते का इस्तेमाल। केवल बैंक की असली वेबसाइट या ऐप पर लॉगिन करें।',
+    bn: 'ইন্টারনেটে ব্যাঙ্ক অ্যাকাউন্ট ব্যবহার। শুধু ব্যাঙ্কের আসল ওয়েবসাইট বা অ্যাপে লগইন করুন।',
+    te: 'ఇంటర్నెట్ ద్వారా బ్యాంక్ ఖాతా వాడటం. బ్యాంక్ అసలు వెబ్‌సైట్ లేదా యాప్‌లో మాత్రమే లాగిన్ చేయండి.' } },
+];
+
+const GOLDEN_RULES = [
+  { or: 'ବ୍ୟାଙ୍କ କେବେ OTP, PIN, CVV କିମ୍ବା ପାସୱାର୍ଡ ମାଗେ ନାହିଁ।',
+    hi: 'बैंक कभी OTP, PIN, CVV या पासवर्ड नहीं माँगता।',
+    bn: 'ব্যাঙ্ক কখনও OTP, PIN, CVV বা পাসওয়ার্ড চায় না।',
+    te: 'బ్యాంక్ ఎప్పుడూ OTP, PIN, CVV లేదా పాస్‌వర్డ్ అడగదు.' },
+  { or: 'ଟଙ୍କା ପାଇବାକୁ PIN ଦେବାକୁ ପଡ଼େ ନାହିଁ।',
+    hi: 'पैसे पाने के लिए PIN नहीं डालना पड़ता।',
+    bn: 'টাকা পেতে PIN দিতে হয় না।',
+    te: 'డబ్బు పొందడానికి PIN ఇవ్వనవసరం లేదు.' },
+  { or: 'ମେସେଜ୍‌ର ଲିଙ୍କ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ ନାହିଁ, ଅଜଣା ଆପ୍ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ ନାହିଁ।',
+    hi: 'मैसेज के लिंक पर क्लिक न करें और अनजान ऐप इंस्टॉल न करें।',
+    bn: 'মেসেজের লিংকে ক্লিক করবেন না, অচেনা অ্যাপ ইনস্টল করবেন না।',
+    te: 'మెసేజ్‌లోని లింక్‌లను క్లిక్ చేయకండి, తెలియని యాప్‌లను ఇన్‌స్టాల్ చేయకండి.' },
+  { or: 'ତରବର କରିବାକୁ ଚାପ କିମ୍ବା ଧମକ ମିଳିଲେ ରୁହନ୍ତୁ। ଠକ ଭୟର ସୁଯୋଗ ନିଏ।',
+    hi: 'जल्दी करने का दबाव या धमकी मिले तो रुकें। ठग घबराहट का फ़ायदा उठाते हैं।',
+    bn: 'তাড়াহুড়োর চাপ বা হুমকি পেলে থামুন। প্রতারকরা ভয়ের সুযোগ নেয়।',
+    te: 'తొందర పెడితే లేదా బెదిరిస్తే ఆగండి. మోసగాళ్లు భయాన్ని వాడుకుంటారు.' },
+  { or: 'ସବୁବେଳେ ବ୍ୟାଙ୍କର official app କିମ୍ବା କାର୍ଡରେ ଛପା ନମ୍ବରରୁ ନିଜେ ଯାଞ୍ଚ କରନ୍ତୁ।',
+    hi: 'हमेशा बैंक के आधिकारिक ऐप या कार्ड पर छपे नंबर से खुद पुष्टि करें।',
+    bn: 'সবসময় ব্যাঙ্কের official app বা কার্ডে ছাপা নম্বর থেকে নিজে যাচাই করুন।',
+    te: 'ఎప్పుడూ బ్యాంక్ official app లేదా కార్డ్‌పై ఉన్న నంబర్ ద్వారా మీరే నిర్ధారించుకోండి.' },
+  { or: 'ପୁରସ୍କାର, ଲଟେରୀ କିମ୍ବା ବିନା ପରିଶ୍ରମର ରୋଜଗାରର ପ୍ରତିଶ୍ରୁତି ମିଛ।',
+    hi: 'इनाम, लॉटरी या बिना मेहनत की कमाई के वादे झूठे होते हैं।',
+    bn: 'পুরস্কার, লটারি বা বিনা পরিশ্রমে আয়ের প্রতিশ্রুতি মিথ্যা।',
+    te: 'బహుమతి, లాటరీ లేదా శ్రమ లేని సంపాదన వాగ్దానాలు అబద్ధాలు.' },
+  { or: 'ସନ୍ଦେହ ହେଲେ ଜଣେ ଭରସାଯୋଗ୍ୟ ବ୍ୟକ୍ତିଙ୍କୁ ପଚାରନ୍ତୁ କିମ୍ବା ବ୍ୟାଙ୍କ ଓ 1930 କୁ ପଚାରନ୍ତୁ।',
+    hi: 'शक हो तो किसी भरोसेमंद व्यक्ति से पूछें या बैंक और 1930 से बात करें।',
+    bn: 'সন্দেহ হলে বিশ্বস্ত কাউকে জিজ্ঞাসা করুন বা ব্যাঙ্ক ও 1930-কে জানান।',
+    te: 'అనుమానం ఉంటే నమ్మకమైన వ్యక్తిని అడగండి, లేదా బ్యాంక్, 1930కి చెప్పండి.' },
+];
+
+// Ordered steps: the order matters, so these are shown numbered.
+const STEPS = [
+  { or: 'ତୁରନ୍ତ ବ୍ୟାଙ୍କକୁ ଫୋନ୍ କରି କାର୍ଡ, UPI କିମ୍ବା ଖାତା ବ୍ଲକ୍ କରାନ୍ତୁ।',
+    hi: 'तुरंत अपने बैंक को कॉल करें और कार्ड, UPI या खाता बंद (ब्लॉक) करवाएँ।',
+    bn: 'এখনই ব্যাঙ্কে ফোন করে কার্ড, UPI বা অ্যাকাউন্ট ব্লক করান।',
+    te: 'వెంటనే బ్యాంక్‌కు కాల్ చేసి కార్డ్, UPI లేదా ఖాతాను బ్లాక్ చేయించండి.' },
+  { or: 'ଯେତେ ଶୀଘ୍ର ସମ୍ଭବ 1930 କୁ ଫୋନ୍ କରନ୍ତୁ କିମ୍ବା cybercrime.gov.in ରେ ଅଭିଯୋଗ କରନ୍ତୁ। ପ୍ରଥମ କିଛି ଘଣ୍ଟା ସବୁଠୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ।',
+    hi: 'जितनी जल्दी हो सके 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें। पहले कुछ घंटे सबसे अहम होते हैं।',
+    bn: 'যত তাড়াতাড়ি সম্ভব 1930 নম্বরে ফোন করুন বা cybercrime.gov.in-এ অভিযোগ করুন। প্রথম কয়েক ঘণ্টা সবচেয়ে গুরুত্বপূর্ণ।',
+    te: 'వీలైనంత త్వరగా 1930కి కాల్ చేయండి లేదా cybercrime.gov.in లో ఫిర్యాదు చేయండి. మొదటి కొన్ని గంటలు చాలా ముఖ్యం.' },
+  { or: 'ମେସେଜ୍, ଫୋନ୍ ନମ୍ବର, ଲେନଦେନର ସ୍କ୍ରିନ୍‌ସଟ୍ ଓ ରସିଦ ସାଇତି ରଖନ୍ତୁ। କିଛି ଲିଭାନ୍ତୁ ନାହିଁ।',
+    hi: 'मैसेज, कॉल नंबर, लेन-देन का स्क्रीनशॉट और रसीद सँभालकर रखें। कुछ भी मिटाएँ नहीं।',
+    bn: 'মেসেজ, ফোন নম্বর, লেনদেনের স্ক্রিনশট ও রসিদ রেখে দিন। কিছু মুছবেন না।',
+    te: 'మెసేజ్‌లు, ఫోన్ నంబర్లు, లావాదేవీ స్క్రీన్‌షాట్లు, రసీదులు భద్రపరచండి. ఏదీ తొలగించకండి.' },
+  { or: 'ବ୍ୟାଙ୍କର official app ରୁ ନିଜର ପାସୱାର୍ଡ ଓ PIN ବଦଳାନ୍ତୁ। ଅଜଣା ଆପ୍ ହଟାନ୍ତୁ।',
+    hi: 'बैंक के आधिकारिक ऐप से अपना पासवर्ड और PIN बदलें। अनजान ऐप हटाएँ।',
+    bn: 'ব্যাঙ্কের official app থেকে নিজের পাসওয়ার্ড ও PIN বদলান। অচেনা অ্যাপ সরিয়ে ফেলুন।',
+    te: 'బ్యాంక్ official app నుండి మీ పాస్‌వర్డ్, PIN మార్చండి. తెలియని యాప్‌లను తొలగించండి.' },
+  { or: 'ଜଣେ ଭରସାଯୋଗ୍ୟ ବ୍ୟକ୍ତିଙ୍କୁ କୁହନ୍ତୁ। ଲଜ୍ଜା କରନ୍ତୁ ନାହିଁ, ଠକେଇ ଯେକୌଣସି ବ୍ୟକ୍ତିଙ୍କ ସହ ହୋଇପାରେ।',
+    hi: 'किसी भरोसेमंद व्यक्ति को बताएँ। शर्म न करें, ठगी किसी के साथ भी हो सकती है।',
+    bn: 'বিশ্বস্ত কাউকে বলুন। লজ্জা পাবেন না, প্রতারণা যে কারও সঙ্গে হতে পারে।',
+    te: 'నమ్మకమైన వ్యక్తికి చెప్పండి. సిగ్గు పడకండి, మోసం ఎవరికైనా జరగవచ్చు.' },
+];
+
+// Practice messages. `scam` is the lesson's answer; every item is also checked against the analyzer in tests.
+const QUIZ = [
+  { scam: true,  text: 'Dear customer, your SBI account will be blocked today. Update KYC immediately: http://sbi-kyc-update.xyz/login and share OTP.' },
+  { scam: false, text: 'Rs 500.00 debited from A/c XX1234 on 12-Nov via UPI to Sharma Kirana. If this was not you, call your bank on the number printed on your card. - Example Bank' },
+  { scam: true,  text: 'Dear consumer, your electricity bill is unpaid. Power will be disconnected tonight at 9:30 PM. Call 9876543210 immediately.' },
+  { scam: false, text: '482913 is your login code for Example Bank. Never share it with anyone.' },
+  { scam: true,  text: 'Congratulations! You won Rs 25,00,000 lottery. Click bit.ly/claim to receive prize.' },
+  { scam: false, text: 'Your EMI of Rs 3,200 is due on 5 Dec. Please keep sufficient balance in your account. - Example Bank' },
+  { scam: true,  text: 'Collect request of Rs 2000 from Ramesh Stores. Accept the request to receive money.' },
+];
+
+// ---- store.js ----
+// Local-only storage: language choice, optional display name and conversation history.
+// Nothing here leaves the device. Storage can be unavailable (private mode), so
+// everything is kept in memory first and persisted on a best-effort basis.
+// This is a convenience profile, NOT authentication: there is no password, OTP or account.
+
+
+const STORE_KEY = 'indispeaks.v1';
+let memory = { lang: null, history: [], name: '', signedIn: false };
+
+function persist() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(memory)); } catch (e) { /* storage unavailable */ }
+}
+
+function loadStore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      memory = {
+        lang: saved.lang || null,
+        history: Array.isArray(saved.history) ? saved.history : [],
+        name: typeof saved.name === 'string' ? saved.name : '',
+        signedIn: !!saved.signedIn,
+      };
+    }
+  } catch (e) { /* ignore */ }
+  return memory;
+}
+
+function getSavedLang() { return memory.lang; }
+
+function saveLang(code) { memory.lang = code; persist(); }
+
+function getProfile() { return { name: memory.name, signedIn: memory.signedIn }; }
+
+// name may be empty for a guest.
+function saveProfile(name) { memory.name = String(name || '').trim().slice(0, 40); memory.signedIn = true; persist(); }
+
+function signOutProfile() { memory.name = ''; memory.signedIn = false; persist(); }
+
+function getHistory() { return memory.history; }
+
+// entry: { kind: 'ask' | 'check', lang, input, output }
+function addHistory(entry) {
+  memory.history.unshift({ id: Date.now() + Math.random(), ts: Date.now(), ...entry });
+  memory.history = memory.history.slice(0, CONFIG.HISTORY_LIMIT);
+  persist();
+}
+
+function clearHistory() { memory.history = []; persist(); }
+
+// ---- speech.js ----
+// Browser speech: recognition (Web Speech API) and spoken replies (speechSynthesis).
+// Both are optional. Callers must check availability and fall back to text.
+// Production plan: replace with server-side Indic ASR/TTS (see api.js, "transcribe" / "speak").
+
+
+const Recognition = typeof window !== 'undefined'
+  ? (window.SpeechRecognition || window.webkitSpeechRecognition || null)
+  : null;
+
+function recognitionSupported() { return !!Recognition; }
+
+function ttsSupported() {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+}
+
+let voices = [];
+function refreshVoices() {
+  if (ttsSupported()) voices = window.speechSynthesis.getVoices() || [];
+}
+
+function initVoices(onChange) {
+  if (!ttsSupported()) return;
+  refreshVoices();
+  try {
+    window.speechSynthesis.addEventListener('voiceschanged', () => { refreshVoices(); if (onChange) onChange(); });
+  } catch (e) { /* older engines */ }
+}
+
+// Returns the installed voice for a locale such as "or-IN", or null. We never speak
+// Indic text with a voice for a different language, because the result is unintelligible.
+function findVoice(locale) {
+  const want = locale.toLowerCase().replace('_', '-');
+  const base = want.split('-')[0];
+  const norm = (v) => v.lang.toLowerCase().replace('_', '-');
+  return voices.find((v) => norm(v) === want) || voices.find((v) => norm(v).split('-')[0] === base) || null;
+}
+
+function speak(text, locale, opts = {}) {
+  if (!ttsSupported()) return { ok: false, reason: 'unsupported' };
+  const voice = findVoice(locale);
+  if (!voice) return { ok: false, reason: 'no-voice' };
+  cancelSpeech();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.voice = voice;
+  utterance.lang = voice.lang;
+  utterance.rate = opts.rate || 0.9;
+  const done = () => { if (opts.onEnd) opts.onEnd(); };
+  utterance.onend = done;
+  utterance.onerror = done;
+  window.speechSynthesis.speak(utterance);
+  return { ok: true };
+}
+
+function cancelSpeech() {
+  if (ttsSupported()) window.speechSynthesis.cancel();
+}
+
+// Creates a one-shot listener. handlers: onInterim(text), onFinal({text, confidence}), onError(code).
+// Exactly one of onFinal / onError is called per start().
+function createListener(locale, handlers) {
+  if (!Recognition) return null;
+  const rec = new Recognition();
+  rec.lang = locale;
+  rec.continuous = false;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+
+  let finalText = '';
+  let confidence = 0;
+  let failed = false;
+  let timer = null;
+
+  rec.onstart = () => {
+    timer = setTimeout(() => { try { rec.stop(); } catch (e) { /* already stopped */ } }, CONFIG.LISTEN_TIMEOUT_MS);
+  };
+  rec.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const result = event.results[i];
+      if (result.isFinal) {
+        finalText += result[0].transcript;
+        confidence = result[0].confidence || confidence;
+      } else {
+        interim += result[0].transcript;
+      }
+    }
+    if (handlers.onInterim) handlers.onInterim((finalText + interim).trim());
+  };
+  rec.onerror = (event) => {
+    failed = true;
+    clearTimeout(timer);
+    handlers.onError(event.error || 'unknown');
+  };
+  rec.onend = () => {
+    clearTimeout(timer);
+    if (failed) return;
+    const text = finalText.trim();
+    if (text) handlers.onFinal({ text, confidence });
+    else handlers.onError('no-speech');
+  };
+
+  return {
+    start() { try { rec.start(); } catch (e) { failed = true; handlers.onError('start-failed'); } },
+    stop() { try { rec.stop(); } catch (e) { /* ignore */ } },
+    abort() { failed = true; clearTimeout(timer); try { rec.abort(); } catch (e) { /* ignore */ } },
+  };
+}
+
+// ---- api.js ----
+// Client for the FastAPI backend (backend/main.py).
+// With no backend, nothing here makes a network call and the app stays in demo mode.
+// A failed request is surfaced as NetworkError. It is never replaced by an invented answer.
+
+
+class NetworkError extends Error {}
+
+// What the connected server says it can do. Everything is false until /api/health answers.
+const backend = {
+  online: false,
+  features: { assist: false, analyze: false, transcribe: false, speak: false },
+};
+
+async function request(path, options, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(CONFIG.API_BASE + path, { ...options, signal: controller.signal });
+    if (!res.ok) throw new NetworkError('HTTP ' + res.status);
+    return await res.json();
+  } catch (err) {
+    throw err instanceof NetworkError ? err : new NetworkError(err && err.message ? err.message : 'network');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function postJson(path, body) {
+  return request(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }, CONFIG.API_TIMEOUT_MS);
+}
+
+async function probeBackend() {
+  if (!CONFIG.API_BASE) return backend;
+  try {
+    const health = await request('/api/health', { method: 'GET' }, CONFIG.HEALTH_TIMEOUT_MS);
+    backend.online = !!health.ok;
+    Object.assign(backend.features, health.features || {});
+  } catch (e) {
+    backend.online = false;
+  }
+  return backend;
+}
+
+// POST /api/v1/assist   { text, language } -> { answer, topic?, engine }
+function askBackend(text, language) { return postJson('/api/v1/assist', { text, language }); }
+
+// POST /api/v1/analyze  { text, language } -> { level, codes, engine }
+function analyzeBackend(text, language) { return postJson('/api/v1/analyze', { text, language }); }
+
+// Not wired yet (see README "Integration checklist"):
+//   POST /api/v1/transcribe  audio -> { text, confidence, language }
+//   POST /api/v1/speak       { text, language } -> audio
+
+// ---- app.js ----
+// IndiSpeaks UI. Plain DOM, no framework. One render() per state change.
+// Screens: welcome, lang, assist (voice dashboard), check (SMS safety checker), history, about.
+
+
+
+
+
+
+
+
+
+const appRoot = document.getElementById('app');
+
+const state = {
+  screen: 'splash',
+  langFrom: 'login',
+  lang: DEFAULT_LANG,
+  // profile (local only, no password)
+  name: '',
+  signedIn: false,
+  nameInput: '',
+  // learn
+  learnTab: 'scams',
+  learnOpen: null,
+  quizIndex: 0,
+  quizPick: null,
+  quizScore: 0,
+  // assistant
+  step: 'idle', // idle | listening | confirm | thinking | answer | error
+  interim: '',
+  raw: '',
+  transcript: '',
+  editText: '',
+  editing: false,
+  lowConf: false,
+  question: '',
+  answer: null,
+  error: null,
+  typed: '',
+  // checker
+  checkText: '',
+  checkResult: null,
+  checkListening: false,
+  checkInterim: '',
+  checkConfirm: false,
+  checkError: null,
+  checkBusy: false,
+  // history
+  confirmClear: false,
+};
+
+let listener = null;
+let listenerSeq = 0;
+
+// ---------- helpers ----------
+
+const T = (key) => t(state.lang, key);
+const curLang = () => LANGUAGES.find((l) => l.code === state.lang) || LANGUAGES[0];
+const voiceAvailable = () => !!findVoice(curLang().speech);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const ICON = {
+  mic: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>',
+  speaker: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
+  stop: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>',
+  home: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8Z"/></svg>',
+  shield: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.9 7.5 9.5 4.5-1.6 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>',
+  clock: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  globe: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.4 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.4-3.5-8.5s1.1-6 3.5-8.5Z"/></svg>',
+  warn: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 19.5h18L12 4Z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>',
+  ask: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.7M12 16.7v.1"/></svg>',
+  info: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>',
+  chev: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  back: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+  tick: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  book: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v15H6.5A1.5 1.5 0 0 0 5 20.5v-15Z"/><path d="M5 20.5A1.5 1.5 0 0 1 6.5 19H19M9 8.5h6"/></svg>',
+  phone: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3l1.5 4-2 1.3a10 10 0 0 0 4.2 4.2L15 11.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 5 6a2 2 0 0 1 2-2Z"/></svg>',
+  user: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+};
+
+const LOGO = '<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="IndiSpeaks logo"><rect width="64" height="64" rx="16" class="logo-bg"/><path class="logo-bubble" d="M16 20a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H31l-9 8v-8a6 6 0 0 1-6-6V20Z"/><g class="logo-bars"><path d="M24 23v9M32 19v17M40 25v5"/></g></svg>';
+
+const LEVEL_ICON = { risk: ICON.warn, verify: ICON.ask, none: ICON.info };
+
+// ---------- speech output ----------
+
+function speakText(text, rate) {
+  if (!voiceAvailable()) return;
+  speak(text, curLang().speech, { rate });
+}
+
+function todaysRule() {
+  const day = Math.floor(Date.now() / 86400000);
+  return loc(GOLDEN_RULES[day % GOLDEN_RULES.length], state.lang);
+}
+
+function textFor(what) {
+  if (what === 'greeting') return T('greeting');
+  if (what === 'tip') return todaysRule();
+  if (what === 'rules') return GOLDEN_RULES.map((r) => loc(r, state.lang)).join(' ');
+  if (what === 'steps') return STEPS.map((r) => loc(r, state.lang)).join(' ');
+  if (what.startsWith('scam:')) {
+    const s = SCAMS.find((x) => x.id === what.slice(5));
+    return s ? loc(s.title, state.lang) + '. ' + loc(s.story, state.lang) + ' ' + loc(s.todo, state.lang) : '';
+  }
+  if (what === 'answer') return state.answer ? state.answer.text : '';
+  if (what === 'check' && state.checkResult) {
+    const lv = state.checkResult.level;
+    return T(lv) + '. ' + T('next_' + lv);
+  }
+  return '';
+}
+
+// ---------- speech input ----------
+
+function stopListener() {
+  listenerSeq += 1;
+  if (listener) { listener.abort(); listener = null; }
+  state.checkListening = false;
+  if (state.step === 'listening') state.step = 'idle';
+}
+
+const SPEECH_ERRORS = {
+  'no-speech': 'noisy',
+  'audio-capture': 'micBlocked',
+  'not-allowed': 'micBlocked',
+  'service-not-allowed': 'micBlocked',
+  'language-not-supported': 'noLang',
+  network: 'networkErr',
+};
+
+function showError(target, key, retry) {
+  if (target === 'assist') {
+    state.step = 'error';
+    state.error = { key, retry: retry || null };
+  } else {
+    state.checkListening = false;
+    state.checkError = key;
+  }
+  render();
+}
+
+function beginListening(target) {
+  cancelSpeech();
+  if (!recognitionSupported()) { showError(target, 'noMic'); return; }
+  if (listener) listener.abort();
+  const seq = ++listenerSeq;
+  state.error = null;
+  state.checkError = null;
+  if (target === 'assist') {
+    state.step = 'listening';
+    state.interim = '';
+  } else {
+    state.checkListening = true;
+    state.checkInterim = '';
+    state.checkConfirm = false;
+  }
+  render();
+
+  listener = createListener(curLang().speech, {
+    onInterim: (text) => {
+      if (seq !== listenerSeq) return;
+      const el = document.getElementById(target === 'assist' ? 'interim' : 'check-interim');
+      if (el) el.textContent = text;
+    },
+    onFinal: ({ text, confidence }) => {
+      if (seq !== listenerSeq) return;
+      handleHeard(target, text, confidence);
+    },
+    onError: (code) => {
+      if (seq !== listenerSeq || code === 'aborted') return;
+      const key = SPEECH_ERRORS[code] || 'noMic';
+      showError(target, key, key === 'networkErr' || key === 'noisy' ? 'listen' : null);
+    },
+  });
+  if (!listener) { showError(target, 'noMic'); return; }
+  listener.start();
+}
+
+function handleHeard(target, text, confidence) {
+  const tooShort = text.replace(/\s/g, '').length < 3;
+  if (tooShort) { showError(target, 'unclear', 'listen'); return; }
+  const lowConfidence = confidence > 0 && confidence < 0.5;
+  if (target === 'assist') {
+    // Always keep the original transcript so the person can correct it, never guess silently.
+    state.raw = text;
+    state.transcript = text;
+    state.editing = false;
+    state.lowConf = lowConfidence;
+    state.step = 'confirm';
+    render();
+    speakText(T('confirmQ'));
+  } else {
+    state.checkText = (state.checkText ? state.checkText + ' ' : '') + text;
+    state.checkListening = false;
+    state.checkConfirm = true;
+    render();
+  }
+}
+
+// ---------- assistant ----------
+
+function resetAssist() {
+  Object.assign(state, {
+    step: 'idle', interim: '', raw: '', transcript: '', editText: '', editing: false,
+    lowConf: false, question: '', answer: null, error: null,
+  });
+}
+
+async function getAnswer(text) {
+  if (backend.online && backend.features.assist) {
+    const res = await askBackend(text, state.lang);
+    return { text: res.answer, topic: res.topic || null, source: 'server' };
+  }
+  return demoAnswer(text, state.lang);
+}
+
+async function submitQuestion(text) {
+  const question = text.trim();
+  if (!question) return;
+  state.question = question;
+  state.step = 'thinking';
+  state.error = null;
+  render();
+  try {
+    const answer = await getAnswer(question);
+    state.answer = answer;
+    state.step = 'answer';
+    addHistory({ kind: 'ask', lang: state.lang, input: question, output: answer.text });
+    render();
+    if (state.screen === 'assist') speakText(answer.text);
+  } catch (err) {
+    // No answer was produced, and we do not pretend otherwise.
+    state.step = 'error';
+    state.error = { key: 'networkErr', retry: 'ask' };
+    render();
+  }
+}
+
+// ---------- message checker ----------
+
+async function runCheck() {
+  const text = state.checkText.trim();
+  if (!text) return;
+  state.checkBusy = true;
+  state.checkError = null;
+  state.checkConfirm = false;
+  render();
+  let result = null;
+  try {
+    if (backend.online && backend.features.analyze) {
+      const res = await analyzeBackend(text, state.lang);
+      result = { level: res.level, codes: res.codes || [], source: 'server' };
+    } else {
+      const local = analyze(text);
+      result = { level: local.level, codes: local.codes, source: 'local' };
+    }
+    addHistory({ kind: 'check', lang: state.lang, input: text, output: t(state.lang, result.level) });
+  } catch (err) {
+    state.checkError = 'networkErr';
+  }
+  state.checkResult = result;
+  state.checkBusy = false;
+  render();
+  if (result) speakText(textFor('check'));
+}
+
+// ---------- views ----------
+
+function reportCard() {
+  return `<section class="card report" aria-label="${esc(T('reportTitle'))}">
+    <h3>${ICON.shield}<span>${esc(T('reportTitle'))}</span></h3>
+    <p>${esc(T('reportText'))}</p>
+    <div class="helpline">
+      <a class="helpline-num" href="tel:${HELPLINE.phone}" lang="en">${HELPLINE.phone}</a>
+      <a class="helpline-site" href="${HELPLINE.url}" target="_blank" rel="noopener noreferrer" lang="en">${HELPLINE.site}</a>
+    </div>
+  </section>`;
+}
+
+function playRow(what) {
+  const ok = voiceAvailable();
+  const dis = ok ? '' : ' disabled';
+  return `<div class="audio-row">
+    <button class="btn secondary" data-act="play" data-arg="${what}"${dis}>${ICON.speaker}<span>${esc(T('play'))}</span></button>
+    <button class="btn secondary" data-act="slow" data-arg="${what}"${dis}><span>${esc(T('slow'))}</span></button>
+    <button class="btn ghost" data-act="stopaudio">${ICON.stop}<span>${esc(T('stopAudio'))}</span></button>
+  </div>${ok ? '' : `<p class="note">${esc(T('noVoice'))}</p>`}`;
+}
+
+function topbar(title, showLang) {
+  const l = curLang();
+  const langBtn = showLang
+    ? `<button class="chip lang-chip" data-act="goto" data-arg="lang" aria-label="${esc(l.english)}">${ICON.globe}<span lang="${l.code}">${l.native}</span></button>`
+    : '';
+  return `<header class="topbar">${LOGO}<div class="topbar-title">${title}</div>${langBtn}</header>`;
+}
+
+function nav() {
+  const items = [['assist', 'home', 'navHome'], ['check', 'shield', 'navCheck'], ['learn', 'book', 'navLearn'], ['history', 'clock', 'navHistory']];
+  return `<nav class="bottom-nav" lang="${state.lang}">${items.map(([id, icon, key]) =>
+    `<button data-act="goto" data-arg="${id}"${state.screen === id ? ' aria-current="page"' : ''}>${ICON[icon]}<span>${esc(T(key))}</span></button>`).join('')}</nav>`;
+}
+
+function viewSplash() {
+  return `<button class="splash" data-act="splash-skip" lang="${state.lang}">
+    <span class="splash-logo">${LOGO}</span>
+    <span class="splash-name">IndiSpeaks</span>
+    <span class="splash-tag" lang="en">Making Digital India Understandable</span>
+    <span class="splash-langs" aria-hidden="true">${LANGUAGES.map((l) => `<span lang="${l.code}">${l.native}</span>`).join('')}</span>
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="splash-hint">${esc(T('splashHint'))}</span>
+  </button>`;
+}
+
+function viewLogin() {
+  const l = curLang();
+  const langs = LANGUAGES.map((x) => {
+    const sel = x.code === state.lang;
+    return `<button type="button" role="radio" aria-checked="${sel}" class="lang-btn compact${sel ? ' sel' : ''}" data-act="setlang" data-arg="${x.code}">
+      <span class="native" lang="${x.code}">${x.native}</span><span class="eng" lang="en">${x.english}</span></button>`;
+  }).join('');
+  return `<main class="screen login" lang="${l.code}">
+    <div class="brand">${LOGO}<h1>IndiSpeaks</h1><p class="tagline" lang="en">Making Digital India Understandable</p></div>
+    <form class="card login-card" id="login-form" autocomplete="off">
+      <h2>${esc(T('loginTitle'))}</h2>
+      <p class="label">${esc(T('chooseLang'))}</p>
+      <div class="lang-grid" role="radiogroup" aria-label="${esc(T('chooseLang'))}">${langs}</div>
+      <label class="label" for="name">${esc(T('nameLabel'))}</label>
+      <input id="name" class="field" type="text" maxlength="40" value="${esc(state.nameInput)}" autocomplete="off" autocapitalize="words" enterkeyhint="go">
+      <button class="btn primary xl" type="submit">${ICON.user}<span>${esc(T('signIn'))}</span></button>
+      <button class="btn secondary xl" type="button" data-act="guest">${esc(T('guest'))}</button>
+      <p class="note">${esc(T('loginNote'))}</p>
+    </form>
+    <p class="safety">${ICON.shield}<span>${esc(T('safety'))}</span></p>
+    <button class="link" data-act="goto" data-arg="about" lang="en">About this prototype</button>
+  </main>`;
+}
+
+function viewLang() {
+  const cards = LANGUAGES.map((l) => {
+    const sel = l.code === state.lang;
+    return `<button role="radio" aria-checked="${sel}" class="lang-btn${sel ? ' sel' : ''}" data-act="setlang" data-arg="${l.code}">
+      <span class="native" lang="${l.code}">${l.native}</span>
+      <span class="eng" lang="en">${l.english}</span>
+      ${sel ? `<span class="tick">${ICON.tick}</span>` : ''}
+    </button>`;
+  }).join('');
+  return `<main class="screen" lang="${state.lang}">
+    <header class="topbar"><button class="icon-btn" data-act="goto" data-arg="back" aria-label="${esc(T('back'))}">${ICON.back}</button><div class="topbar-title"><h1>${esc(T('chooseLang'))}</h1></div></header>
+    <div class="lang-list" role="radiogroup" aria-label="${esc(T('chooseLang'))}">${cards}</div>
+    ${voiceAvailable() ? '' : `<p class="note">${esc(T('noVoice'))}</p>`}
+    <button class="btn primary xl" data-act="goto" data-arg="back">${esc(T('continue'))}</button>
+  </main>`;
+}
+
+function stageHtml() {
+  switch (state.step) {
+    case 'listening':
+      return `<button class="mic-btn live" data-act="mic" aria-label="${esc(T('stop'))}">${ICON.stop}</button>
+        <p class="hint strong">${esc(T('listening'))}</p>
+        <p class="interim" id="interim">${esc(state.interim)}</p>`;
+    case 'confirm': {
+      const changed = state.transcript !== state.raw;
+      return `<article class="card confirm">
+        ${state.lowConf ? `<p class="warn-line">${esc(T('unclear'))}</p>` : ''}
+        <p class="label">${esc(T('heard'))}</p>
+        ${state.editing
+          ? `<textarea id="edit-text" class="field" rows="4">${esc(state.editText)}</textarea>
+             <button class="btn primary xl" data-act="edit-save">${esc(T('useThis'))}</button>`
+          : `<blockquote class="transcript">${esc(state.transcript)}</blockquote>
+             ${changed ? `<p class="orig"><span>${esc(T('original'))}</span> ${esc(state.raw)}</p>` : ''}
+             <p class="q">${esc(T('confirmQ'))}</p>
+             <div class="stack">
+               <button class="btn primary xl" data-act="confirm">${ICON.tick}<span>${esc(T('yes'))}</span></button>
+               <div class="row2">
+                 <button class="btn secondary" data-act="edit">${esc(T('edit'))}</button>
+                 <button class="btn secondary" data-act="speak-again">${ICON.mic}<span>${esc(T('speakAgain'))}</span></button>
+               </div>
+             </div>`}
+      </article>`;
+    }
+    case 'thinking':
+      return `<div class="thinking"><span class="spinner" aria-hidden="true"></span><p>${esc(T('thinking'))}</p></div>`;
+    case 'answer': {
+      const a = state.answer;
+      const srcLabel = a.source === 'demo' ? 'Sample answer (demo, not AI)' : 'Answer from server';
+      const showReport = a.topic === 'kyc' || a.topic === 'report';
+      return `<blockquote class="transcript muted">${esc(state.question)}</blockquote>
+        <article class="card answer">
+          <p class="answer-text">${esc(a.text)}</p>
+          ${playRow('answer')}
+          <p class="src" lang="en">${srcLabel}</p>
+        </article>
+        ${showReport ? reportCard() : ''}
+        <div class="stack">
+          <button class="btn primary xl" data-act="goto" data-arg="check">${ICON.shield}<span>${esc(T('checkMessage'))}</span></button>
+          <button class="btn secondary xl" data-act="speak-again">${ICON.mic}<span>${esc(T('speakAgain'))}</span></button>
+        </div>`;
+    }
+    case 'error': {
+      const e = state.error;
+      const micDown = e.key === 'noMic' || e.key === 'micBlocked' || e.key === 'noLang';
+      const retryBtn = e.retry === 'ask'
+        ? `<button class="btn primary xl" data-act="retry-ask">${esc(T('retry'))}</button>`
+        : (!micDown ? `<button class="btn primary xl" data-act="speak-again">${ICON.mic}<span>${esc(T('speakAgain'))}</span></button>` : '');
+      return `<article class="card error" role="alert">
+        <p class="error-text">${esc(T(e.key))}</p>
+        <div class="stack">${retryBtn}
+          <button class="btn ${micDown ? 'primary xl' : 'secondary'}" data-act="focus-typed">${esc(T('typeInstead'))}</button>
+        </div>
+      </article>`;
+    }
+    default:
+      return `<div class="bubble"><p>${esc(T('greeting'))}</p>${playRow('greeting')}</div>
+        <button class="mic-btn" data-act="mic" aria-label="${esc(T('tapToSpeak'))}">${ICON.mic}</button>
+        <p class="hint strong">${esc(T('tapToSpeak'))}</p>`;
+  }
+}
+
+function viewAssist() {
+  const l = curLang();
+  const live = backend.online && backend.features.assist;
+  const banner = live ? '' : `<button class="banner" data-act="goto" data-arg="about"><span class="tag" lang="en">DEMO</span><span>${esc(T('demoBanner'))}</span></button>`;
+  const chips = state.step === 'idle'
+    ? `<section class="chip-block"><p class="label">${esc(T('tryAsking'))}</p><div class="chips">${QUESTIONS.map((q, i) =>
+      `<button class="chip" data-act="ask-chip" data-arg="${i}">${esc(q.short[l.code])}</button>`).join('')}</div></section>`
+    : '';
+  return `<main class="screen with-nav" lang="${l.code}">
+    ${topbar('<span class="wordmark">IndiSpeaks</span>', true)}
+    <p class="hello">${esc(T('hello'))}${state.name ? ', <strong>' + esc(state.name) + '</strong>' : ''}</p>
+    ${banner}
+    <section class="stage" aria-live="polite">${stageHtml()}</section>
+    <form class="typed" id="typed-form">
+      <label class="label" for="typed">${esc(T('typeInstead'))}</label>
+      <div class="typed-row">
+        <input id="typed" class="field" type="text" value="${esc(state.typed)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+        <button class="btn primary" type="submit">${esc(T('send'))}</button>
+      </div>
+    </form>
+    ${chips}
+    ${state.step === 'idle' ? homeExtras() : ''}
+    <p class="safety small">${ICON.shield}<span>${esc(T('safety'))}</span></p>
+    <button class="link" data-act="signout">${esc(T('signOut'))}</button>
+  </main>${nav()}`;
+}
+
+function homeExtras() {
+  const tiles = [
+    ['goto', 'check', 'shield', 'navCheck'],
+    ['learn-tab', 'scams', 'book', 'navLearn'],
+    ['learn-tab', 'help', 'phone', 'tileHelp'],
+  ].map(([act, arg, icon, key]) => `<button class="tile" data-act="${act}" data-arg="${arg}">${ICON[icon]}<span>${esc(T(key))}</span></button>`).join('');
+  return `<section class="tiles" aria-label="${esc(T('navLearn'))}">${tiles}</section>
+    <section class="card tip"><h3>${ICON.info}<span>${esc(T('tipTitle'))}</span></h3><p class="tip-text">${esc(todaysRule())}</p>
+      <div class="audio-row"><button class="btn secondary" data-act="play" data-arg="tip"${voiceAvailable() ? '' : ' disabled'}>${ICON.speaker}<span>${esc(T('play'))}</span></button></div></section>`;
+}
+
+function learnMoreBtn(codes) {
+  // Prefer the most specific scam type when several warning signs match.
+  const order = ['authority', 'bill', 'loanjob', 'invest', 'kyc', 'qr', 'prize', 'payment', 'otp', 'support', 'app'];
+  const code = order.find((c) => codes.includes(c));
+  if (!code) return '';
+  return `<button class="btn secondary" data-act="learn-open" data-arg="${CODE_TO_SCAM[code]}">${ICON.book}<span>${esc(T('learnMore'))}</span></button>`;
+}
+
+function resultHtml() {
+  const r = state.checkResult;
+  if (!r) return '';
+  const lv = r.level;
+  const reasons = r.codes.length
+    ? `<h3>${esc(T('why'))}</h3><ul class="reasons">${r.codes.map((c) => `<li>${esc(T('r_' + c))}</li>`).join('')}</ul>`
+    : `<p>${esc(T('noneNote'))}</p>`;
+  return `<section class="result ${lv}" aria-live="polite">
+      <div class="badge">${LEVEL_ICON[lv]}<h2>${esc(T(lv))}</h2></div>
+      ${reasons}
+      <h3>${esc(T('next'))}</h3>
+      <p>${esc(T('next_' + lv))}</p>
+      ${playRow('check')}
+      <p class="limit">${esc(T('limit'))}</p>
+      ${learnMoreBtn(r.codes)}
+      <p class="src" lang="en">Source: ${r.source === 'server' ? 'server' : 'local keyword rules (prototype)'}</p>
+    </section>${lv !== 'none' ? reportCard() : ''}`;
+}
+
+function viewCheck() {
+  const canDictate = recognitionSupported();
+  const listening = state.checkListening
+    ? `<div class="card listen-box"><p class="hint strong">${esc(T('listening'))}</p><p class="interim" id="check-interim">${esc(state.checkInterim)}</p><button class="btn secondary" data-act="check-mic">${ICON.stop}<span>${esc(T('stop'))}</span></button></div>`
+    : '';
+  const err = state.checkError ? `<article class="card error" role="alert"><p class="error-text">${esc(T(state.checkError))}</p></article>` : '';
+  const confirm = state.checkConfirm
+    ? `<div class="card confirm"><p class="q">${esc(T('confirmQ'))}</p><div class="row2"><button class="btn primary" data-act="check-run">${esc(T('yes'))}</button><button class="btn secondary" data-act="check-mic">${esc(T('speakAgain'))}</button></div></div>`
+    : '';
+  return `<main class="screen with-nav" lang="${state.lang}">
+    ${topbar(`<h1>${esc(T('checkerTitle'))}</h1>`, true)}
+    <label class="label" for="check-text">${esc(T('pasteHere'))}</label>
+    <textarea id="check-text" class="field big" rows="6" autocomplete="off" spellcheck="false">${esc(state.checkText)}</textarea>
+    ${listening}${confirm}${err}
+    <div class="row2">
+      <button class="btn secondary xl" data-act="check-mic"${canDictate ? '' : ' disabled'}>${ICON.mic}<span>${esc(T('dictate'))}</span></button>
+      <button class="btn primary xl" data-act="check-run"${state.checkBusy ? ' disabled' : ''}>${esc(T('analyze'))}</button>
+    </div>
+    ${canDictate ? '' : `<p class="note">${esc(T('noMic'))}</p>`}
+    <section class="chip-block"><p class="label">${esc(T('sample'))}</p><div class="chips">${SAMPLES.map((s, i) =>
+      `<button class="chip" lang="en" data-act="sample" data-arg="${i}">${s.label}</button>`).join('')}</div></section>
+    ${resultHtml()}
+    <p class="safety small">${ICON.shield}<span>${esc(T('safety'))}</span></p>
+  </main>${nav()}`;
+}
+
+function learnTabs() {
+  const tabs = [['scams', 'tabScams'], ['words', 'tabWords'], ['rules', 'tabRules'], ['quiz', 'tabQuiz'], ['help', 'tabHelp']];
+  return `<div class="tabs" role="tablist" aria-label="${esc(T('learnTitle'))}">${tabs.map(([id, key]) =>
+    `<button role="tab" class="tab" aria-selected="${state.learnTab === id}" data-act="learn-tab" data-arg="${id}">${esc(T(key))}</button>`).join('')}</div>`;
+}
+
+function listenBtn(what) {
+  return `<button class="btn secondary" data-act="play" data-arg="${what}"${voiceAvailable() ? '' : ' disabled'}>${ICON.speaker}<span>${esc(T('play'))}</span></button>`;
+}
+
+function learnBody() {
+  const lang = state.lang;
+  switch (state.learnTab) {
+    case 'words':
+      return `<dl class="terms">${TERMS.map((x) => `<div class="term"><dt lang="en">${esc(x.term)}</dt><dd>${esc(loc(x.mean, lang))}</dd></div>`).join('')}</dl>`;
+    case 'rules':
+      return `<ul class="rules">${GOLDEN_RULES.map((r) => `<li>${ICON.tick}<span>${esc(loc(r, lang))}</span></li>`).join('')}</ul>
+        <div class="audio-row">${listenBtn('rules')}</div>`;
+    case 'help':
+      return `<ol class="steps">${STEPS.map((r) => `<li>${esc(loc(r, lang))}</li>`).join('')}</ol>
+        <div class="audio-row">${listenBtn('steps')}</div>${reportCard()}`;
+    case 'quiz':
+      return quizHtml();
+    default:
+      return `<ul class="learn-list">${SCAMS.map((x) => `<li><details class="hist learn" data-id="${x.id}"${state.learnOpen === x.id ? ' open' : ''}>
+        <summary><span class="learn-ico">${ICON.warn}</span><span class="learn-title">${esc(loc(x.title, lang))}</span></summary>
+        <div class="learn-body"><p>${esc(loc(x.story, lang))}</p>
+          <p class="todo"><strong>${esc(T('whatToDo'))}:</strong> ${esc(loc(x.todo, lang))}</p>
+          <div class="audio-row">${listenBtn('scam:' + x.id)}</div></div></details></li>`).join('')}</ul>`;
+  }
+}
+
+function quizHtml() {
+  const total = QUIZ.length;
+  if (state.quizIndex >= total) {
+    return `<article class="card"><h2>${esc(T('quizScore'))}: ${state.quizScore} / ${total}</h2>
+      <button class="btn primary xl" data-act="quiz-again">${esc(T('quizAgain'))}</button></article>`;
+  }
+  const item = QUIZ[state.quizIndex];
+  const answered = state.quizPick !== null;
+  const right = answered && (state.quizPick === 'scam') === item.scam;
+  let feedback = '';
+  if (answered) {
+    const codes = item.scam ? analyze(item.text).codes : [];
+    const why = item.scam
+      ? `<ul class="reasons">${codes.map((c) => `<li>${esc(T('r_' + c))}</li>`).join('')}</ul>`
+      : `<p>${esc(T('quizOkWhy'))}</p>`;
+    feedback = `<div class="result ${right ? 'none' : 'verify'}" aria-live="polite"><div class="badge">${right ? ICON.tick : ICON.warn}<h2>${esc(T(right ? 'quizRight' : 'quizWrong'))}</h2></div>
+      <p><strong>${esc(T(item.scam ? 'quizScam' : 'quizOk'))}</strong></p>${why}
+      <button class="btn primary xl" data-act="quiz-next">${esc(T('quizNext'))}</button></div>`;
+  }
+  return `<article class="card quiz">
+    <p class="label">${esc(T('quizIntro'))} <span lang="en">(${state.quizIndex + 1} / ${total})</span></p>
+    <blockquote class="sms" lang="en">${esc(item.text)}</blockquote>
+    <div class="row2"><button class="btn secondary xl" data-act="quiz-pick" data-arg="scam"${answered ? ' disabled' : ''}>${ICON.warn}<span>${esc(T('quizScam'))}</span></button>
+      <button class="btn secondary xl" data-act="quiz-pick" data-arg="ok"${answered ? ' disabled' : ''}>${ICON.tick}<span>${esc(T('quizOk'))}</span></button></div>
+    ${feedback}</article>`;
+}
+
+function viewLearn() {
+  return `<main class="screen with-nav" lang="${state.lang}">
+    ${topbar(`<h1>${esc(T('learnTitle'))}</h1>`, true)}
+    ${learnTabs()}
+    ${learnBody()}
+    <p class="limit">${esc(T('limit'))}</p>
+  </main>${nav()}`;
+}
+
+function fmtTime(ts) {
+  try { return new Date(ts).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; }
+}
+
+function viewHistory() {
+  const items = getHistory();
+  const list = items.length
+    ? `<ul class="hist-list">${items.map((h) => {
+      const l = LANGUAGES.find((x) => x.code === h.lang) || LANGUAGES[0];
+      return `<li><details class="hist"><summary>
+        <span class="hist-meta">${h.kind === 'check' ? ICON.shield : ICON.mic}<time>${esc(fmtTime(h.ts))}</time><span lang="${l.code}">${l.native}</span></span>
+        <span class="hist-in" lang="${l.code}">${esc(h.input)}</span></summary>
+        <p class="hist-out" lang="${l.code}">${esc(h.output)}</p></details></li>`;
+    }).join('')}</ul>`
+    : `<p class="empty">${esc(T('empty'))}</p>`;
+  let clearBlock = '';
+  if (items.length) {
+    clearBlock = state.confirmClear
+      ? `<div class="card"><p class="q">${esc(T('clearSure'))}</p><div class="row2"><button class="btn danger" data-act="clear-yes">${esc(T('clear'))}</button><button class="btn secondary" data-act="clear-no">${esc(T('cancel'))}</button></div></div>`
+      : `<button class="btn secondary" data-act="clear-ask">${esc(T('clear'))}</button>`;
+  }
+  return `<main class="screen with-nav" lang="${state.lang}">
+    ${topbar(`<h1>${esc(T('historyTitle'))}</h1>`, true)}
+    <p class="note">${esc(T('historyNote'))}</p>
+    ${list}${clearBlock}
+  </main>${nav()}`;
+}
+
+function viewAbout() {
+  const rows = LANGUAGES.map((l) => `<tr><td>${l.english} (${l.speech})</td><td>${findVoice(l.speech) ? 'voice found' : 'no voice installed'}</td></tr>`).join('');
+  const features = backend.features;
+  const serverLine = !backend.online
+    ? 'Not connected (running in demo mode)'
+    : `Connected. assist: ${features.assist ? 'on' : 'off'}, analyze: ${features.analyze ? 'on' : 'off'}, transcribe: ${features.transcribe ? 'on' : 'off'}, speak: ${features.speak ? 'on' : 'off'}`;
+  return `<main class="screen about" lang="en">
+    <header class="topbar"><button class="icon-btn" data-act="goto" data-arg="back" aria-label="Back">${ICON.back}</button><div class="topbar-title"><h1>About this prototype</h1></div></header>
+    <section class="card"><h2>Works now</h2><ul>
+      <li>Splash screen, then a sign-in screen where language and an optional name are chosen. Returning users go straight to Home.</li>
+      <li>Learn section: 10 scam types, 10 banking words, 7 safety rules, steps to take after a scam and a 7-message practice quiz, each readable and playable in all four languages.</li>
+      <li>Language choice (Odia, Hindi, Bengali, Telugu), saved on this device.</li>
+      <li>Microphone capture with a confirmation step, manual correction and the original transcript kept, where the browser supports speech recognition.</li>
+      <li>Spoken replies, only where this device has a voice for the chosen language.</li>
+      <li>Text input at every step, and clear messages for noise, unclear speech, blocked microphone and lost connection.</li>
+      <li>Official reporting guidance: bank, 1930, cybercrime.gov.in. The app never asks for OTP, PIN or passwords and never moves money.</li>
+    </ul></section>
+    <section class="card"><h2>Simulated (not AI)</h2><ul>
+      <li>Sign-in is a profile saved on this phone only: a name and a language. There is no password, OTP or account, so it is not real authentication and nothing is checked on a server.</li>
+      <li>The Learn text and quiz were written by an AI model from commonly published awareness guidance. They have not been reviewed by a financial-literacy or cyber-safety expert.</li>
+      <li>Assistant answers are prewritten samples for four topics: KYC messages, OTP/PIN, UPI, and reporting fraud.</li>
+      <li>The message checker is a keyword and pattern rule set covering 13 warning signs. It cannot confirm that a message is genuine or fake.</li>
+    </ul></section>
+    <section class="card"><h2>Still needs integration</h2><ul>
+      <li>LLM answers: POST /api/v1/assist is a stub that returns 501.</li>
+      <li>Server-side Indic speech recognition for accents and mixed-language speech: /api/v1/transcribe.</li>
+      <li>Server-side text-to-speech for languages with no device voice: /api/v1/speak.</li>
+      <li>A trained, evaluated scam classifier to replace the keyword rules.</li>
+      <li>Review of every string by native speakers, and testing with real elderly and first-time users.</li>
+      <li>Privacy, security and legal review before any pilot. Verify helpline details at launch.</li>
+    </ul></section>
+    <section class="card"><h2>This device, right now</h2>
+      <table><tbody>
+        <tr><td>Speech recognition API</td><td>${recognitionSupported() ? 'present (language support is only known when you try)' : 'not available'}</td></tr>
+        ${rows}
+        <tr><td>Backend</td><td>${serverLine}</td></tr>
+      </tbody></table>
+    </section>
+  </main>`;
+}
+
+// ---------- render ----------
+
+function render() {
+  const active = document.activeElement;
+  const focusId = active && active.id ? active.id : null;
+  const selStart = active && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+  const views = { splash: viewSplash, login: viewLogin, lang: viewLang, assist: viewAssist, check: viewCheck, learn: viewLearn, history: viewHistory, about: viewAbout };
+  appRoot.innerHTML = (views[state.screen] || viewLogin)();
+  if (focusId) {
+    const el = document.getElementById(focusId);
+    if (el) {
+      el.focus();
+      if (selStart !== null && typeof el.setSelectionRange === 'function') {
+        try { el.setSelectionRange(selStart, selStart); } catch (e) { /* not a text field */ }
+      }
+    }
+  }
+}
+
+function go(screen) {
+  cancelSpeech();
+  stopListener();
+  if (screen === 'back') screen = state.langFrom === 'lang' ? 'login' : state.langFrom;
+  if (screen === 'lang' || screen === 'about') state.langFrom = state.screen;
+  state.screen = screen;
+  state.confirmClear = false;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function signIn(withName) {
+  const name = withName ? state.nameInput : '';
+  saveProfile(name);
+  state.name = getProfile().name;
+  state.signedIn = true;
+  resetAssist();
+  state.screen = 'assist';
+  render();
+  window.scrollTo(0, 0);
+  speakText(T('greeting'));
+}
+
+let splashTimer = null;
+function leaveSplash() {
+  if (state.screen !== 'splash') return;
+  clearTimeout(splashTimer);
+  // Returning users skip sign-in. Everyone else sees it once.
+  state.screen = state.signedIn ? 'assist' : 'login';
+  render();
+}
+
+function handle(act, arg) {
+  switch (act) {
+    case 'splash-skip': leaveSplash(); break;
+    case 'guest': signIn(false); break;
+    case 'signout':
+      signOutProfile();
+      state.name = '';
+      state.signedIn = false;
+      state.nameInput = '';
+      resetAssist();
+      go('login');
+      break;
+    case 'learn-tab':
+      state.learnTab = arg;
+      if (state.screen !== 'learn') go('learn'); else render();
+      break;
+    case 'learn-open':
+      state.learnTab = 'scams';
+      state.learnOpen = arg;
+      go('learn');
+      break;
+    case 'quiz-pick':
+      if (state.quizPick === null) {
+        state.quizPick = arg;
+        if ((arg === 'scam') === QUIZ[state.quizIndex].scam) state.quizScore += 1;
+        render();
+      }
+      break;
+    case 'quiz-next': state.quizIndex += 1; state.quizPick = null; render(); break;
+    case 'quiz-again': Object.assign(state, { quizIndex: 0, quizPick: null, quizScore: 0 }); render(); break;
+    case 'goto': go(arg); break;
+    case 'setlang':
+      state.lang = arg;
+      saveLang(arg);
+      resetAssist();
+      state.checkResult = null;
+      render();
+      break;
+    case 'mic':
+      if (state.step === 'listening') { if (listener) listener.stop(); } else beginListening('assist');
+      break;
+    case 'confirm': submitQuestion(state.transcript); break;
+    case 'edit':
+      state.editing = true;
+      state.editText = state.transcript;
+      render();
+      { const el = document.getElementById('edit-text'); if (el) el.focus(); }
+      break;
+    case 'edit-save': {
+      const text = (document.getElementById('edit-text') || {}).value || state.editText;
+      if (text.trim()) state.transcript = text.trim();
+      state.editing = false;
+      render();
+      break;
+    }
+    case 'speak-again':
+      cancelSpeech();
+      resetAssist();
+      if (state.screen !== 'assist') state.screen = 'assist';
+      beginListening('assist');
+      break;
+    case 'play': speakText(textFor(arg), 0.9); break;
+    case 'slow': speakText(textFor(arg), 0.65); break;
+    case 'stopaudio': cancelSpeech(); break;
+    case 'ask-chip': submitQuestion(QUESTIONS[Number(arg)].text[state.lang]); break;
+    case 'focus-typed': { const el = document.getElementById('typed'); if (el) el.focus(); break; }
+    case 'retry-ask': submitQuestion(state.question); break;
+    case 'check-mic':
+      if (state.checkListening) { if (listener) listener.stop(); } else beginListening('check');
+      break;
+    case 'check-run': runCheck(); break;
+    case 'sample':
+      state.checkText = SAMPLES[Number(arg)].text;
+      state.checkResult = null;
+      state.checkConfirm = false;
+      state.checkError = null;
+      render();
+      break;
+    case 'clear-ask': state.confirmClear = true; render(); break;
+    case 'clear-no': state.confirmClear = false; render(); break;
+    case 'clear-yes': clearHistory(); state.confirmClear = false; render(); break;
+    default: break;
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const el = event.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  handle(el.dataset.act, el.dataset.arg);
+});
+
+document.addEventListener('toggle', (event) => {
+  const el = event.target;
+  if (el && el.classList && el.classList.contains('learn')) {
+    if (el.open) state.learnOpen = el.dataset.id;
+    else if (state.learnOpen === el.dataset.id) state.learnOpen = null;
+  }
+}, true);
+
+document.addEventListener('input', (event) => {
+  const id = event.target.id;
+  if (id === 'typed') state.typed = event.target.value;
+  else if (id === 'check-text') state.checkText = event.target.value;
+  else if (id === 'edit-text') state.editText = event.target.value;
+  else if (id === 'name') state.nameInput = event.target.value;
+});
+
+document.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (event.target.id === 'login-form') { signIn(true); return; }
+  if (event.target.id === 'typed-form') {
+    const text = state.typed;
+    state.typed = '';
+    submitQuestion(text);
+  }
+});
+
+async function init() {
+  loadStore();
+  const saved = getSavedLang();
+  if (saved && LANGUAGES.some((l) => l.code === saved)) state.lang = saved;
+  const profile = getProfile();
+  state.name = profile.name;
+  state.signedIn = profile.signedIn;
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  splashTimer = setTimeout(leaveSplash, calm ? 1200 : 2600);
+  initVoices(() => { if (state.step !== 'listening' && !state.checkListening) render(); });
+  render();
+  await probeBackend();
+  render();
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>
