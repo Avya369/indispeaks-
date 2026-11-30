@@ -87,8 +87,14 @@ def speak():
     # TODO: server-side TTS for languages that have no voice on the user's device.
     raise HTTPException(status_code=501, detail="speak is not implemented")
 
-
 # Serve the frontend from the same origin. Mounted last so /api routes win.
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
-if FRONTEND_DIR.is_dir():
-    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+from fastapi.responses import FileResponse
+
+BASE_DIR = Path(__file__).resolve().parent
+
+@app.get("/")
+def home():
+    return FileResponse(BASE_DIR / "indispeaks.html")
+
+app.mount("/", StaticFiles(directory=BASE_DIR), name="frontend")
+
