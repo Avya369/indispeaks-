@@ -31,3 +31,4 @@ jobs:
       - name: Stop application
         if: always()
         run: docker compose down
+        
