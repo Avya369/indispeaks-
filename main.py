@@ -20,7 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .rules import analyze_text
+from rules import analyze_text
 
 app = FastAPI(title="IndiSpeaks API (prototype)", version="0.1.0")
 
